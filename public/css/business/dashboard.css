@@ -1,0 +1,71 @@
+/* Business dashboard (moved from the React BusinessDashboard component). */
+/* Modern Stat Cards */
+.modern-stat-card {
+  border: 1px solid #e2e8f0 !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+}
+.modern-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd !important;
+  box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.15) !important;
+}
+.stat-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.stat-icon-box {
+  transition: transform 0.2s ease;
+}
+.modern-stat-card:hover .stat-icon-box {
+  transform: scale(1.06);
+}
+.stat-arrow-circle {
+  width: 24px;
+  height: 24px;
+  background-color: #f1f5f9;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.modern-stat-card:hover .stat-arrow-circle {
+  background-color: #eff6ff;
+  transform: translate(2px, -2px);
+}
+
+/* Modern Table */
+.custom-dashboard-table thead th {
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+.dashboard-table-row {
+  transition: background-color 0.15s ease;
+}
+.dashboard-table-row:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Quick Shortcut Buttons */
+.modern-quick-btn {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modern-quick-btn:hover {
+  transform: translateY(-3px);
+  border-color: #93c5fd !important;
+  background-color: #f8fafc !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1) !important;
+}
+
+.hover-primary:hover {
+  color: #2563EB !important;
+}

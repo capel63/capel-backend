@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.capel.jeshmarket",
+      "sha256_cert_fingerprints": [
+        "DF:20:5D:F3:4A:BC:9C:A3:21:B4:96:9B:2D:02:B1:F3:A6:0F:50:05:C6:60:81:12:1C:7B:C8:AD:38:1E:4C:27",
+        "C4:9A:E3:6C:74:90:85:28:C8:31:45:9C:5D:8E:C1:C9:94:60:4C:E3:E2:43:32:70:77:B0:0F:48:D1:4A:40:48",
+        "70:A1:17:9A:48:E0:B0:B9:8D:40:08:94:F9:DB:11:15:BB:C0:F5:D6:2F:44:9E:F1:09:DD:D7:64:0E:AE:34:C8"
+      ]
+    }
+  }
+]

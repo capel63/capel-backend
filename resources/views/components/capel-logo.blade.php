@@ -1,0 +1,1 @@
+<img src="{{ $logoUrl }}" alt="Capel" onerror="if (this.dataset.fallbackApplied !== '1') { this.dataset.fallbackApplied = '1'; this.src = '{{ config('capel.default_logo') }}'; }" class="capel-public-logo" />

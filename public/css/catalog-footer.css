@@ -1,0 +1,508 @@
+.capel-footer.capel-footer-large {
+  padding: 3rem 0 0;
+  border-top: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
+  text-align: left;
+}
+
+.capel-footer-large .capel-subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.25);
+}
+
+.capel-footer-large .capel-subscribe h3 {
+  margin: 0 0 0.35rem;
+  color: #ffffff !important;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.capel-footer-large .capel-subscribe p {
+  margin: 0;
+  color: #dbeafe !important;
+  font-size: 0.9rem;
+}
+
+.capel-footer-large .capel-subscribe form {
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.capel-subscribe-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.capel-subscribe-box > svg {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.capel-footer-large .capel-subscribe-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.capel-subscribe-box:focus-within {
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.7);
+}
+
+.capel-footer-large .capel-subscribe-box button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-note {
+  margin-top: 0.6rem;
+  padding-left: 1rem;
+  color: #fef3c7 !important;
+  font-size: 0.8rem;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-note.is-error {
+  color: #fecaca !important;
+}
+
+.capel-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  padding: 2.75rem 0;
+}
+
+@media (min-width: 1024px) {
+  .capel-footer-grid {
+    grid-template-columns: 2fr 1fr 1.2fr 1.4fr;
+  }
+}
+
+.capel-footer-about p {
+  max-width: 20rem;
+  margin: 1rem 0;
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.capel-footer-large h4 {
+  margin: 0 0 1rem;
+  color: #0f172a !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.capel-footer-large h4::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-top: 0.4rem;
+  border-radius: 2px;
+  background: #2563eb;
+}
+
+.capel-footer-grid > nav > a,
+.capel-footer-grid > div:last-child > a,
+.capel-footer-grid > div:last-child > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem 0;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.capel-footer-grid > nav > a:hover,
+.capel-footer-grid > div:last-child > a:hover,
+.capel-footer-grid > nav > a[aria-current='page'] {
+  color: #2563eb;
+  transform: translateX(3px);
+}
+
+.capel-footer-grid > div:last-child svg {
+  flex-shrink: 0;
+  color: #2563eb;
+}
+
+.capel-footer-large a.capel-footer-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.65rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.capel-footer-large .capel-footer-bottom {
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid #dbe3ef;
+  color: #64748b;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .capel-footer-large .capel-subscribe {
+    padding: 1.5rem 1.1rem;
+  }
+
+  .capel-subscribe-box button svg,
+  .capel-subscribe-box > svg {
+    display: none;
+  }
+}
+
+/* Dark theme */
+.capel-footer.capel-footer-large {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.28), transparent 32%),
+    radial-gradient(circle at 92% 75%, rgba(99, 102, 241, 0.22), transparent 34%),
+    linear-gradient(180deg, #0f172a 0%, #111c36 100%);
+}
+
+.capel-footer-large::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981, #3b82f6);
+}
+
+.capel-footer-large .capel-subscribe {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(120deg, #2563eb 0%, #4f46e5 100%);
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.45);
+}
+
+.capel-footer-large .capel-subscribe::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.capel-footer-large .capel-subscribe > * {
+  position: relative;
+  z-index: 1;
+}
+
+.capel-footer-large .capel-footer-brand {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.capel-footer-large .capel-footer-about p {
+  color: #94a3b8;
+}
+
+.capel-footer-large h4 {
+  color: #ffffff !important;
+}
+
+.capel-footer-large h4::after {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+}
+
+.capel-footer-large .capel-footer-grid > nav > a,
+.capel-footer-large .capel-footer-grid > div:last-child > a,
+.capel-footer-large .capel-footer-grid > div:last-child > span {
+  color: #cbd5e1;
+}
+
+.capel-footer-large .capel-footer-grid > nav > a::before {
+  content: '›';
+  color: #60a5fa;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.capel-footer-large .capel-footer-grid > nav > a:hover,
+.capel-footer-large .capel-footer-grid > div:last-child > a:hover,
+.capel-footer-large .capel-footer-grid > nav > a[aria-current='page'] {
+  color: #ffffff;
+}
+
+.capel-footer-large .capel-footer-grid > div:last-child > a,
+.capel-footer-large .capel-footer-grid > div:last-child > span {
+  padding: 0.4rem 0;
+}
+
+.capel-footer-large .capel-footer-grid > div:last-child svg {
+  box-sizing: content-box;
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.capel-footer-large .capel-footer-grid > div:last-child > a:hover svg {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.capel-footer-large a.capel-footer-store {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.capel-footer-large a.capel-footer-store:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.capel-footer-large .capel-footer-bottom {
+  border-top-color: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.capel-footer-large .capel-footer-bottom strong {
+  color: #ffffff;
+}
+
+/* The site-wide paragraph colors use !important, so these must too */
+.capel-footer-large .capel-footer-about p {
+  color: #b6c2d6 !important;
+}
+
+.capel-footer-large .capel-footer-bottom {
+  color: #b6c2d6 !important;
+}
+
+/* Subscribe card sitting across the top edge of the footer */
+.capel-footer.capel-footer-large {
+  margin-top: 5rem;
+  padding-top: 0;
+  overflow: visible;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe {
+  margin-top: -3.5rem;
+  gap: 1.25rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid #e2e8f0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.14), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.14), transparent 40%),
+    #ffffff;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+}
+
+.capel-footer-large .capel-subscribe::after {
+  content: none;
+}
+
+.capel-subscribe-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+.capel-subscribe-text {
+  flex: 1 1 260px;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe h3 {
+  color: #0f172a !important;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe .capel-subscribe-text p {
+  color: #64748b !important;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-box {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-box:focus-within {
+  border-color: #3b82f6;
+  background: #ffffff;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe .capel-subscribe-note {
+  color: #1d4ed8 !important;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe .capel-subscribe-note.is-error {
+  color: #dc2626 !important;
+}
+
+@media (max-width: 640px) {
+  .capel-footer.capel-footer-large .capel-subscribe {
+    padding: 1.5rem 1.1rem;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* Keeps the card's negative margin from moving the whole footer */
+.capel-footer-large > .capel-container {
+  display: flow-root;
+}
+
+/* Vivid subscribe card */
+.capel-footer.capel-footer-large .capel-subscribe {
+  isolation: isolate;
+  padding: 2.25rem 2.5rem;
+  border: 0;
+  border-radius: 1.75rem;
+  background: linear-gradient(115deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+  box-shadow: 0 26px 55px rgba(49, 46, 129, 0.45);
+}
+
+/* Rings on the right and a dot pattern on the left */
+.capel-footer-large .capel-subscribe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 100% 0%, transparent 70px, rgba(255, 255, 255, 0.1) 71px 100px, transparent 101px 130px, rgba(255, 255, 255, 0.07) 131px 165px, transparent 166px),
+    radial-gradient(circle at 45% 130%, rgba(236, 72, 153, 0.45), transparent 38%),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1.2px, transparent 1.2px) 0 0 / 18px 18px;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-icon {
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 24px rgba(15, 23, 42, 0.2);
+  transform: rotate(-8deg);
+}
+
+.capel-footer.capel-footer-large .capel-subscribe h3 {
+  color: #ffffff !important;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe .capel-subscribe-text p {
+  color: #e0e7ff !important;
+}
+
+.capel-subscribe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capel-subscribe-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-box {
+  padding: 0.45rem 0.45rem 0.45rem 1.2rem;
+  border: 0;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-box:focus-within {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4), 0 14px 30px rgba(15, 23, 42, 0.28);
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-box button {
+  padding: 0.8rem 1.6rem;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  box-shadow: 0 8px 18px rgba(234, 88, 12, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.capel-footer-large .capel-subscribe .capel-subscribe-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(234, 88, 12, 0.5);
+}
+
+.capel-footer.capel-footer-large .capel-subscribe .capel-subscribe-note {
+  color: #fef9c3 !important;
+}
+
+.capel-footer.capel-footer-large .capel-subscribe .capel-subscribe-note.is-error {
+  color: #fecaca !important;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .capel-footer.capel-footer-large .capel-subscribe {
+    padding: 1.75rem 1.1rem;
+  }
+
+  .capel-subscribe-tags {
+    justify-content: center;
+  }
+
+  .capel-footer-large .capel-subscribe .capel-subscribe-box button {
+    padding: 0.7rem 1rem;
+  }
+}

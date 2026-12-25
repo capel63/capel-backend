@@ -1,0 +1,124 @@
+.capel-landing.capel-page-hero {
+  min-height: 0;
+}
+
+.capel-page-hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .capel-page-hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.capel-page-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.capel-page-hero-copy > .capel-hero-stats {
+  align-self: stretch;
+}
+
+.capel-page-hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Illustrated card with floating chips */
+.capel-art {
+  position: relative;
+  width: min(100%, 400px);
+  padding: 2rem;
+}
+
+.capel-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.16), transparent 68%);
+}
+
+.capel-art-card {
+  position: relative;
+  padding: 2rem 1.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+}
+
+.capel-art-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 1.5rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35);
+  color: #ffffff;
+}
+
+.capel-art-line {
+  height: 10px;
+  margin-bottom: 0.8rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.capel-art-line:nth-child(3) { width: 82%; }
+.capel-art-line:nth-child(4) { width: 92%; }
+.capel-art-line:nth-child(5) { width: 64%; margin-bottom: 0; }
+
+.capel-art-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: capel-art-float 4s ease-in-out infinite;
+}
+
+.capel-art-chip svg {
+  color: #16a34a;
+}
+
+.capel-art-chip.is-top { top: 0.5rem; right: 0; }
+.capel-art-chip.is-bottom { bottom: 0.5rem; left: 0; animation-delay: 2s; }
+
+.capel-art-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes capel-art-float {
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capel-art-chip {
+    animation: none;
+  }
+}

@@ -1,0 +1,32 @@
+.registered-device-token-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.registered-device-token-value {
+  padding: .35rem .6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: .45rem;
+  color: #334155;
+  background: #f8fafc;
+  font-size: .77rem;
+}
+
+.registered-device-token-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+.registered-device-token-full:not([hidden]) {
+  display: block;
+  width: fit-content;
+  max-width: min(28rem, 75vw);
+  margin-top: .5rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

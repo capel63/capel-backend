@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.capel-policy-page {
+  --policy-primary: #2563eb;
+  --policy-primary-dark: #1d4ed8;
+  --policy-primary-soft: #eff6ff;
+  --policy-bg: #f8fafc;
+  --policy-card-bg: #ffffff;
+  --policy-text-main: #0f172a;
+  --policy-text-muted: #475569;
+  --policy-border: #e2e8f0;
+
+  min-height: 100vh;
+  background-color: var(--policy-bg);
+  color: var(--policy-text-main) !important;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.7;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.capel-policy-page *,
+.capel-policy-page *::before,
+.capel-policy-page *::after {
+  box-sizing: border-box;
+}
+
+.capel-policy-page h1,
+.capel-policy-page h2 {
+  color: var(--policy-text-main) !important;
+  margin-top: 0;
+}
+
+.capel-policy-page p {
+  color: var(--policy-text-muted) !important;
+  margin-top: 0;
+}
+
+/* Main Content Card */
+/* Same width as the other public pages (.capel-container) */
+.capel-policy-container {
+  max-width: 80rem;
+  margin: 2.5rem auto 48px;
+  padding: 0 2rem;
+}
+
+.capel-policy-card {
+  background: var(--policy-card-bg);
+  border: 1px solid var(--policy-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.capel-policy-card-header {
+  padding: 20px 32px;
+  background: #fcfdff;
+  border-bottom: 1px solid var(--policy-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.capel-policy-card-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--policy-text-main);
+}
+
+.capel-policy-card-sub {
+  font-size: 12.5px;
+  color: var(--policy-text-muted);
+}
+
+.capel-policy-revised-tag {
+  background: #f1f5f9;
+  color: var(--policy-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.capel-policy-card-body {
+  padding: 32px;
+}
+
+.capel-policy-document section {
+  margin-bottom: 28px;
+}
+
+.capel-policy-document section:last-child {
+  margin-bottom: 0;
+}
+
+.capel-policy-page .capel-policy-document h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--policy-text-main) !important;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.capel-policy-page .capel-policy-document h1:first-child {
+  margin-top: 0;
+}
+
+.capel-policy-page .capel-policy-document h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--policy-text-main) !important;
+  margin-top: 24px;
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.capel-policy-page .capel-policy-document h2:first-child {
+  margin-top: 0;
+}
+
+.capel-policy-page .capel-policy-document h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--policy-text-main) !important;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.capel-policy-page .capel-policy-document p {
+  color: var(--policy-text-muted) !important;
+  margin-bottom: 10px;
+}
+
+.capel-policy-page .capel-policy-document p:last-child {
+  margin-bottom: 0;
+}
+
+.capel-policy-page .capel-policy-document strong {
+  color: var(--policy-text-main);
+  font-weight: 600;
+}
+
+.capel-policy-page .capel-policy-document a {
+  color: var(--policy-primary);
+  text-decoration: underline;
+}
+
+.capel-policy-page .capel-policy-document ul,
+.capel-policy-page .capel-policy-document ol {
+  margin: 8px 0 14px 20px;
+  padding-left: 0;
+  color: var(--policy-text-muted);
+}
+
+.capel-policy-page .capel-policy-document ul {
+  list-style-type: disc;
+}
+
+.capel-policy-page .capel-policy-document ol {
+  list-style-type: decimal;
+}
+
+.capel-policy-page .capel-policy-document li {
+  margin-bottom: 8px;
+}
+
+.capel-policy-page .capel-policy-document li strong {
+  color: var(--policy-text-main);
+  font-weight: 600;
+}
+
+.capel-policy-page .capel-policy-document blockquote,
+.capel-policy-page .capel-policy-document .highlight-box {
+  background: var(--policy-primary-soft);
+  border-left: 4px solid var(--policy-primary);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 12px 0;
+  color: var(--policy-text-main);
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.capel-policy-page .capel-policy-document blockquote p,
+.capel-policy-page .capel-policy-document .highlight-box p {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  color: var(--policy-text-main) !important;
+}
+
+.capel-policy-page .capel-policy-document blockquote p:last-child,
+.capel-policy-page .capel-policy-document .highlight-box p:last-child {
+  margin-bottom: 0;
+}
+
+.capel-policy-page .capel-policy-document .notice-box {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  color: #78350f;
+}
+
+.capel-policy-page .capel-policy-document .notice-box strong {
+  color: #78350f !important;
+}
+
+.capel-policy-page .capel-policy-document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 13.5px;
+}
+
+.capel-policy-page .capel-policy-document th,
+.capel-policy-page .capel-policy-document td {
+  border: 1px solid var(--policy-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.capel-policy-page .capel-policy-document th {
+  background-color: var(--policy-bg);
+  font-weight: 600;
+  color: var(--policy-text-main);
+}
+
+.capel-policy-state {
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.capel-policy-spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 12px;
+  border: 3px solid #dbeafe;
+  border-top-color: var(--policy-primary);
+  border-radius: 9999px;
+  animation: capelPolicySpin 0.8s linear infinite;
+}
+
+@keyframes capelPolicySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.capel-policy-error-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: center;
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.capel-policy-pending-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 9999px;
+  background-color: #f1f5f9;
+  color: var(--policy-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.capel-policy-page .capel-policy-pending-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--policy-text-main) !important;
+  margin-bottom: 6px;
+}
+
+.capel-policy-page .capel-policy-pending-desc {
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: 13.5px;
+  color: var(--policy-text-muted) !important;
+}
+
+@media (max-width: 640px) {
+  .capel-policy-card-header,
+  .capel-policy-card-body {
+    padding: 20px;
+  }
+  .capel-policy-container {
+    padding: 0 1rem;
+  }
+}

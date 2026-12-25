@@ -1,0 +1,7 @@
+# /api and /assets stay crawlable: search engines need them to render the pages.
+User-agent: *
+Disallow: /admin
+Disallow: /businesses/
+Disallow: /business/verify-otp
+
+Sitemap: https://capelinfosys.com/sitemap.xml
