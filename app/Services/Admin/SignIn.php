@@ -194,8 +194,8 @@ class SignIn
         if ($current === '' || $new === '' || $confirm === '') {
             throw new SignInError('All password fields are required.');
         }
-        if ($new !== $confirm || strlen($new) < 6 || strlen($new) > 72 || $new === $current) {
-            throw new SignInError('Use a different password of 6-72 bytes and matching confirmation.');
+        if ($new !== $confirm || strlen($new) < 10 || strlen($new) > 72 || $new === $current) {
+            throw new SignInError('Use a different password of 10-72 bytes and matching confirmation.');
         }
         if (! self::passwordMatches($current, $user->password)) {
             throw new SignInError('Current password is incorrect.', 'currentPassword');

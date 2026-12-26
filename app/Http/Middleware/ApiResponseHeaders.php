@@ -22,7 +22,7 @@ class ApiResponseHeaders
     {
         $response = $next($request);
         if (! $request->is('api', 'api/*') || ! str_starts_with((string) $response->headers->get('Content-Type'), 'application/json')) {
-            return $response;
+            return $this->secured($request, $response);
         }
         $headers = $response->headers->allPreserveCase();
         $cache = $response->headers->hasCacheControlDirective('public') && $response->headers->getCacheControlDirective('max-age') !== null
@@ -64,6 +64,28 @@ class ApiResponseHeaders
             foreach (['Content-Type', 'Content-Length', 'Transfer-Encoding'] as $header) {
                 $response->headers->remove($header);
             }
+        }
+
+        return $response;
+    }
+
+    private function secured(Request $request, Response $response): Response
+    {
+        $html = str_starts_with((string) $response->headers->get('Content-Type'), 'text/html');
+        foreach (self::SECURITY as $name => $value) {
+            if ($name === 'Content-Security-Policy') {
+                if (! $html) {
+                    continue;
+                }
+                $value = str_replace("frame-src 'self'", "frame-src 'self' https://www.youtube-nocookie.com", $value);
+            }
+            $response->headers->set($name, $value);
+        }
+        if (app()->isProduction() && $request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
+        }
+        if (! headers_sent()) {
+            header_remove('X-Powered-By');
         }
 
         return $response;

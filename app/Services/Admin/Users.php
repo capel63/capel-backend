@@ -93,8 +93,8 @@ class Users
 
     private static function create(User $actor, string $name, string $email, string $phone, string $password, int $roleId, int $status): User
     {
-        if (strlen($password) < 6) {
-            throw new AdminError('Password must be at least 6 characters long', 'password');
+        if (strlen($password) < 10) {
+            throw new AdminError('Password must be at least 10 characters long', 'password');
         }
         $role = Role::where('status', 1)->find($roleId) ?? throw new AdminError('Selected role does not exist', 'roleId');
         if ($roleId === User::SUPER_ADMIN_ROLE && ! $actor->isSuperAdmin()) {
@@ -213,8 +213,8 @@ class Users
         if ($password === '') {
             throw new AdminError('New password is required', 'newPassword');
         }
-        if (strlen($password) < 6) {
-            throw new AdminError('Password must be at least 6 characters long', 'newPassword');
+        if (strlen($password) < 10) {
+            throw new AdminError('Password must be at least 10 characters long', 'newPassword');
         }
         if ($password !== trim($confirm)) {
             throw new AdminError('Passwords do not match', 'confirmPassword');

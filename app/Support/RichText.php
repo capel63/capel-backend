@@ -33,6 +33,7 @@ final class RichText
             ->allowMediaSchemes(['http', 'https', 'data'])
             ->allowAttribute('class', '*')
             ->allowAttribute('style', '*')
+            ->withAttributeSanitizer(new RichTextAttributes)
             ->withMaxInputLength(-1);
 
         return $allowTarget ? $config : $config->dropAttribute('target', '*');

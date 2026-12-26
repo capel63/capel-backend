@@ -194,7 +194,7 @@ class Users extends Component
             'email' => $email === '' ? 'Email address is required.' : (preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $email) ? null : 'Please enter a valid email address.'),
             'phone' => $phone === '' ? 'Phone number is required.' : (strlen($phone) !== 10 ? 'Please enter a valid 10-digit phone number.' : null),
             'roleId' => ! $primary && ($roleId === 0 || ($roleId === User::SUPER_ADMIN_ROLE && ! $this->actor()->isSuperAdmin())) ? 'Please select a role.' : null,
-            'password' => $editing ? null : ($this->password === '' ? 'Password is required.' : (strlen($this->password) < 6 ? 'Password must be at least 6 characters.' : null)),
+            'password' => $editing ? null : ($this->password === '' ? 'Password is required.' : (strlen($this->password) < 10 ? 'Password must be at least 10 characters.' : null)),
             'confirmPassword' => $editing ? null : ($this->confirmPassword === '' ? 'Confirm password is required.' : ($this->password !== $this->confirmPassword ? 'Passwords do not match.' : null)),
         ]);
         if ($this->fieldErrors) {
@@ -333,7 +333,7 @@ class Users extends Component
             return;
         }
         $this->fieldErrors = array_filter([
-            'newPassword' => $this->newPassword === '' ? 'New password is required.' : (strlen($this->newPassword) < 6 ? 'Password must be at least 6 characters long.' : null),
+            'newPassword' => $this->newPassword === '' ? 'New password is required.' : (strlen($this->newPassword) < 10 ? 'Password must be at least 10 characters long.' : null),
             'confirmNewPassword' => $this->confirmNewPassword === '' ? 'Confirm password is required.' : ($this->newPassword !== $this->confirmNewPassword ? 'Passwords do not match.' : null),
         ]);
         if ($this->fieldErrors) {

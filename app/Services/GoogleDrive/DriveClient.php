@@ -56,7 +56,7 @@ class DriveClient
         $token = $this->accessToken();
         $folder = $this->folder($token, ['Capel Database Backup', $folderDate]);
 
-        return [$this->send($token, $folder, $filename, 'application/sql', $sql, 'backup', 'Unable to upload database backup to Google Drive.'), $folder];
+        return [$this->send($token, $folder, $filename, 'application/octet-stream', $sql, 'backup', 'Unable to upload database backup to Google Drive.'), $folder];
     }
 
     private function send(string $token, string $folderId, string $name, string $mimeType, string $bytes, string $type, string $error): string

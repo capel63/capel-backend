@@ -26,7 +26,7 @@
                 </div>
             </div>
 
-            @foreach ([['newPassword', 'adminUserNewPassword', 'New Password', 'At least 6 characters'], ['confirmNewPassword', 'adminUserConfirmPassword', 'Confirm New Password', 'Re-enter new password']] as [$field, $id, $label, $placeholder])
+            @foreach ([['newPassword', 'adminUserNewPassword', 'New Password', 'At least 10 characters'], ['confirmNewPassword', 'adminUserConfirmPassword', 'Confirm New Password', 'Re-enter new password']] as [$field, $id, $label, $placeholder])
                 <div class="mb-4 text-start" x-data="{ show: {{ $showGenerated ? 'true' : 'false' }} }" wire:key="{{ $field }}-{{ $showGenerated ? 'shown' : 'hidden' }}">
                     <div class="form-floating form-floating-outline position-relative">
                         <input x-bind:type="show ? 'text' : 'password'" type="password" id="{{ $id }}" name="{{ $field }}" placeholder="{{ __($placeholder) }}"
@@ -46,7 +46,7 @@
                         <div class="invalid-feedback d-block mt-1 ps-1" style="font-size:12px">{{ __($fieldErrors[$field]) }}</div>
                     @endisset
                     @if ($field === 'newPassword')
-                        <small class="text-muted d-block mt-1 ps-1" style="font-size:11.5px">{{ __('Minimum 6 characters with letters and numbers.') }}</small>
+                        <small class="text-muted d-block mt-1 ps-1" style="font-size:11.5px">{{ __('Minimum 10 characters with letters and numbers.') }}</small>
                     @endif
                 </div>
             @endforeach

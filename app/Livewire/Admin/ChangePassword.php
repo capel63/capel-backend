@@ -53,7 +53,7 @@ class ChangePassword extends Component
             'currentPassword' => $current === '' ? 'Current password is required.' : null,
             'newPassword' => match (true) {
                 $this->newPassword === '' => 'New password is required.',
-                strlen($this->newPassword) < 6 => 'New password must be at least 6 characters long.',
+                strlen($this->newPassword) < 10 => 'New password must be at least 10 characters long.',
                 $current !== '' && $this->newPassword === $current => 'New password cannot be the same as current password.',
                 default => null,
             },

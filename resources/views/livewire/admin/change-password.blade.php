@@ -22,7 +22,7 @@
             <div class="custom-sidepan-body">
                 @foreach ([
                     'currentPassword' => ['Current Password', 'Enter current password', 'mb-4'],
-                    'newPassword' => ['New Password', 'At least 6 characters', 'mb-4'],
+                    'newPassword' => ['New Password', 'At least 10 characters', 'mb-4'],
                     'confirmPassword' => ['Confirm New Password', 'Re-enter new password', 'mb-4 pb-2'],
                 ] as $field => [$label, $placeholder, $spacing])
                     <div class="{{ $spacing }} text-start" x-data="{ show: {{ $showGenerated && $field !== 'currentPassword' ? 'true' : 'false' }} }" wire:key="{{ $field }}-{{ $showGenerated ? 'shown' : 'hidden' }}">
@@ -60,7 +60,7 @@
                             <div class="invalid-feedback d-block mt-1 ps-1" style="font-size:12px">{{ __($fieldErrors[$field]) }}</div>
                         @endisset
                         @if ($field === 'newPassword')
-                            <small class="text-muted d-block mt-1 ps-1" style="font-size:11.5px">{{ __('Minimum 6 characters with letters and numbers.') }}</small>
+                            <small class="text-muted d-block mt-1 ps-1" style="font-size:11.5px">{{ __('Minimum 10 characters with letters and numbers.') }}</small>
                         @endif
                     </div>
                 @endforeach

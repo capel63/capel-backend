@@ -49,7 +49,7 @@ class ContentController extends Controller
     {
         $id = ApiJson::jsNumber($notificationId);
         if (! is_finite($id)) {
-            return ApiJson::response(['success' => false, 'message' => 'Internal Server Error'], 500);
+            return ApiJson::response(['success' => false, 'message' => 'Notification not found.'], 404);
         }
         $row = floor($id) === $id && abs($id) <= 2147483647 ? $this->sentNotifications()->where('id', (int) $id)->first(self::NOTIFICATION_FIELDS) : null;
         if (! $row) {

@@ -9,6 +9,7 @@ use App\Services\ActivityLogger;
 use App\Support\Attempts;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use Throwable;
 
 class SignIn
@@ -25,6 +26,8 @@ class SignIn
 
     private const MAX_OTP_ATTEMPTS = 5;
 
+    private const MAX_OTP_PER_PHONE = [15 => 5, 1440 => 15];
+
     public function __construct(private readonly WhatsApp $whatsApp, private readonly Captcha $captcha) {}
 
     public function requestOtp(string $phone, mixed $captchaToken): void
@@ -35,6 +38,7 @@ class SignIn
         }
         $this->checkCaptcha($captchaToken);
         $this->limit('request', $phone);
+        $this->limitPhone($phone);
 
         BusinessLoginChallenge::where('expiresAt', '<=', now())->delete();
         if ($previous = $this->challenge(verified: false)) {
@@ -173,6 +177,17 @@ class SignIn
     {
         if (Attempts::tooMany("business:$step", $phone, max: 5, ipMax: 10, minutes: 1)) {
             throw new SignInError('Too many attempts. Please try again later.');
+        }
+    }
+
+    private function limitPhone(string $phone): void
+    {
+        foreach (self::MAX_OTP_PER_PHONE as $minutes => $max) {
+            $key = hash('sha256', "business:otp-phone:{$minutes}:{$phone}");
+            if (RateLimiter::tooManyAttempts($key, $max)) {
+                throw new SignInError('Too many attempts. Please try again later.');
+            }
+            RateLimiter::hit($key, $minutes * 60);
         }
     }
 

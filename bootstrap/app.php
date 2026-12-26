@@ -13,6 +13,7 @@ use App\Support\ApiJson;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -33,6 +34,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: [SetLocale::COOKIE]);
         $middleware->web(append: [SetLocale::class]);
         $middleware->api(prepend: [ApiRequestBody::class, ApiClientGuard::class, ApiRequestRules::class]);
+        $middleware->throttleApi('api');
+        $middleware->trustHosts(at: fn () => ApiClientGuard::hostPatterns(), subdomains: false);
         $middleware->append(ApiResponseHeaders::class);
         $middleware->convertEmptyStringsToNull(except: [fn (Request $request) => $request->is('api', 'api/*')]);
         $middleware->trimStrings(except: [fn (Request $request) => $request->is('api', 'api/*')]);
@@ -47,6 +50,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api', 'api/*') || $request->is('api/google-drive/callback')) {
                 return null;
+            }
+            if ($e instanceof HttpResponseException) {
+                return $e->getResponse();
             }
             if ($e instanceof NotFoundHttpException || $e instanceof MethodNotAllowedHttpException) {
                 return ApiJson::response(['success' => false, 'message' => 'Not Found - '.$request->getRequestUri()], 404);

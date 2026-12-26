@@ -26,6 +26,13 @@ class ApiClientGuard
         return array_values(array_unique($list));
     }
 
+    public static function hostPatterns(): array
+    {
+        $hosts = array_filter(array_map(fn ($url) => parse_url((string) $url, PHP_URL_HOST), [...self::origins(), config('capel.api_url')]));
+
+        return array_values(array_unique(array_map(fn ($host) => '^(www\\.)?'.preg_quote(preg_replace('/^www\\./', '', $host)).'$', $hosts)));
+    }
+
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->isMethod('OPTIONS')) {

@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Services\GoogleDrive\TokenCipher;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -28,6 +30,24 @@ class User extends CapelModel implements AuthenticatableContract
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class)->withTrashed();
+    }
+
+    protected function twoFactorSecret(): Attribute
+    {
+        return self::encryptedSecret();
+    }
+
+    protected function twoFactorTempSecret(): Attribute
+    {
+        return self::encryptedSecret();
+    }
+
+    private static function encryptedSecret(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => $value && str_contains($value, '.') ? TokenCipher::fromConfig()->decrypt($value) : $value,
+            set: fn (?string $value) => $value ? TokenCipher::fromConfig()->encrypt($value) : $value,
+        );
     }
 
     public function getRememberTokenName(): string

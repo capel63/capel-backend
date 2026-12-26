@@ -6,6 +6,7 @@ use App\Models\DatabaseBackup;
 use App\Models\GoogleDriveConnection;
 use App\Services\ActivityLogger;
 use App\Services\GoogleDrive\DriveClient;
+use App\Services\GoogleDrive\TokenCipher;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -103,10 +104,10 @@ final class DatabaseBackups
         }
         $now = now('Asia/Kolkata');
         $folderDate = $now->format('d-m-Y');
-        $fileName = 'capel_backup_'.$now->format('d-m-Y_H-i-s').'.sql';
+        $fileName = 'capel_backup_'.$now->format('d-m-Y_H-i-s').'.sql.enc';
         try {
             [$sql, $tables] = self::dump();
-            [$fileId, $folderId] = app(DriveClient::class)->uploadBackup($sql, $fileName, $folderDate);
+            [$fileId, $folderId] = app(DriveClient::class)->uploadBackup(TokenCipher::fromConfig()->encrypt($sql), $fileName, $folderDate);
             $record = DatabaseBackup::create([
                 'fileName' => $fileName, 'fileSize' => strlen($sql), 'driveFileId' => $fileId, 'driveFolderId' => $folderId,
                 'drivePath' => "Capel Database Backup/{$folderDate}", 'status' => 'SUCCESS', 'createdById' => $userId, 'createdByName' => $userName,

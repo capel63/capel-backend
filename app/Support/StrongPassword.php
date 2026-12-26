@@ -4,7 +4,7 @@ namespace App\Support;
 
 final class StrongPassword
 {
-    public static function make(int $length = 10): string
+    public static function make(int $length = 14): string
     {
         $sets = ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789', '@#$%!&*?'];
         $all = implode('', $sets);
