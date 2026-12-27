@@ -1,6 +1,6 @@
 <div>
 <x-admin.panel>
-    <link rel="stylesheet" href="/css/admin/registered-devices.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/admin/registered-devices.css') }}" />
 <div class="container-fluid flex-grow-1 px-0 pt-1 pb-4">
     <div class="mb-4">
         <div class="d-flex align-items-center gap-2 mb-1">

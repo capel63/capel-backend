@@ -16,9 +16,17 @@ class SiteLogo extends CapelModel
                 ->orderByDesc('id')
                 ->value('image'));
 
-            return preg_match('#^/(?:api/)?uploads/logos/[^/?\#]+$#i', $image) || str_starts_with($image, '/assets/')
-                ? $image
-                : config('capel.default_logo');
+            return static::urlFor($image);
         });
+    }
+
+    public static function urlFor(?string $image): string
+    {
+        $image = trim((string) $image);
+        if (preg_match('#^/(?:api/)?uploads/(logos/[^/?\#]+)$#i', $image, $match)) {
+            return is_file(config('capel.uploads_path').DIRECTORY_SEPARATOR.rawurldecode($match[1])) ? $image : config('capel.default_logo');
+        }
+
+        return str_starts_with($image, '/assets/') ? $image : config('capel.default_logo');
     }
 }

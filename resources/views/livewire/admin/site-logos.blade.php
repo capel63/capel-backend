@@ -24,7 +24,7 @@
         <div class="card-body p-3 p-sm-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
             <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 flex-grow-1 min-w-0">
                 <div class="d-flex align-items-center justify-content-center rounded-3 border px-3 py-2 flex-shrink-0" style="width:150px;height:58px;{{ $dots }};background-size:12px 12px">
-                    <img src="{{ $activeLogo?->image ?: $default }}" alt="{{ $activeLogo?->name ?: __('Default Capel Logo') }}" onerror="this.onerror = null; this.src = '{{ $default }}'" style="max-height:40px;max-width:126px;object-fit:contain">
+                    <img src="{{ \App\Models\SiteLogo::urlFor($activeLogo?->image) }}" alt="{{ $activeLogo?->name ?: __('Default Capel Logo') }}" onerror="this.onerror = null; this.src = '{{ $default }}'" style="max-height:40px;max-width:126px;object-fit:contain">
                 </div>
                 <div class="min-w-0">
                     <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle fw-semibold d-inline-flex align-items-center gap-1 mb-1" style="font-size:11px"><x-icon name="Sparkles" :size="11" /><span>{{ __('Currently Active Across Platform') }}</span></span>
@@ -88,7 +88,7 @@
                             <td>
                                 <a href="{{ $item->image }}" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center justify-content-center p-1.5 rounded-2 border overflow-hidden" title="{{ __('Click to view full logo') }}" aria-label="{{ __('Open :name in a new tab', ['name' => $item->name]) }}"
                                     style="width:108px;height:44px;{{ $dots }};background-size:10px 10px;border-color:{{ $isActive ? '#86efac' : '#e2e8f0' }} !important;cursor:pointer">
-                                    <img src="{{ $item->image }}" alt="{{ $item->name }}" onerror="this.onerror = null; this.src = '{{ $default }}'" loading="lazy" decoding="async" style="max-width:94px;max-height:32px;object-fit:contain">
+                                    <img src="{{ \App\Models\SiteLogo::urlFor($item->image) }}" alt="{{ $item->name }}" onerror="this.onerror = null; this.src = '{{ $default }}'" loading="lazy" decoding="async" style="max-width:94px;max-height:32px;object-fit:contain">
                                 </a>
                             </td>
                             <td><div class="d-flex align-items-center gap-2"><span class="fw-semibold text-heading" style="font-size:13.5px">{{ $item->name }}</span></div></td>

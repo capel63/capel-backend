@@ -76,6 +76,6 @@ class GoogleDriveImageController extends Controller
 
     private function notFound(): JsonResponse
     {
-        return response()->json(['success' => false, 'message' => 'Image not found.'], 404);
+        return response()->json(['success' => false, 'message' => 'Image not found.'], 404, ['Cache-Control' => 'public, max-age=600']);
     }
 }

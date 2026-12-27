@@ -34,35 +34,34 @@
     <link rel="icon" type="image/png" href="/assets/img/favicon/favicon.png" />
     <link rel="shortcut icon" href="/assets/img/favicon/favicon.ico" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
-      rel="stylesheet" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/fonts/fonts.css') }}" />
 
-    <link rel="stylesheet" href="/assets/vendor/fonts/iconify-icons.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/fonts/iconify-icons.css') }}" />
 
-    <link rel="stylesheet" href="/assets/vendor/libs/node-waves/node-waves.css" />
-    <link rel="stylesheet" href="/assets/vendor/css/core.css" />
-    <link rel="stylesheet" href="/assets/css/demo.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/libs/node-waves/node-waves.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/css/demo.css') }}" />
 
-    <link rel="stylesheet" href="/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
-    <link rel="stylesheet" href="/assets/vendor/libs/apex-charts/apex-charts.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/libs/apex-charts/apex-charts.css') }}" />
 
-    <link rel="stylesheet" href="/assets/vendor/css/pages/page-auth.css" />
-    <link rel="stylesheet" href="/assets/vendor/css/pages/page-misc.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/css/pages/page-auth.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/css/pages/page-misc.css') }}" />
 
+    @unless (app()->isLocal())
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6736739900254104"
       crossorigin="anonymous"></script>
+    @endunless
 
-    <link rel="stylesheet" href="/css/catalog-home.css" />
-    <link rel="stylesheet" href="/css/catalog-footer.css" />
-    <link rel="stylesheet" href="/css/page-hero.css" />
-    <link rel="stylesheet" href="/css/public-policies.css" />
-    <link rel="stylesheet" href="/css/about-us.css" />
-    <link rel="stylesheet" href="/css/contact-us.css" />
-    <link rel="stylesheet" href="/css/public-product-view.css" />
-    <link rel="stylesheet" href="/css/custom.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/catalog-home.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/catalog-footer.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/page-hero.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/public-policies.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/about-us.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/contact-us.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/public-product-view.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/custom.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/skeleton.css') }}" />
     <style>
       [x-cloak] { display: none !important; }
       /* Hidden until Livewire shows it while offline (wire:offline.flex sets display: flex inline). */
@@ -185,4 +184,5 @@
         document.addEventListener('livewire:navigate', () => hide(true));
       })();
     </script>
+    <script src="{{ \App\Support\AssetUrl::versioned('/js/skeleton.js') }}" data-navigate-once></script>
     @stack('styles')

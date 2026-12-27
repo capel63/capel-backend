@@ -17,7 +17,7 @@
 @endphp
 <div>
 @push('styles')
-    <link rel="stylesheet" href="/css/business/dashboard.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/business/dashboard.css') }}" />
 @endpush
 <x-business.panel :admin-business-id="$adminBusinessId">
 <div class="container-fluid flex-grow-1 px-0 pt-1 pb-4">

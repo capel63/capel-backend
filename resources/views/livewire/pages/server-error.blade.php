@@ -10,7 +10,7 @@
         reload() { this.returnUrl ? window.location.href = this.returnUrl : window.location.reload() }
     }">
     @push('scripts')
-        <script src="/assets/vendor/libs/lottie/lottie.min.js"></script>
+        <script src="{{ \App\Support\AssetUrl::versioned('/assets/vendor/libs/lottie/lottie.min.js') }}"></script>
     @endpush
 
     <div class="se-bg-orb se-orb-1"></div>

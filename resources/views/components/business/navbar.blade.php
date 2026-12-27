@@ -7,7 +7,7 @@
                 <x-icon name="Menu" :size="22" class="text-heading" />
             </button>
         </div>
-        <a wire:navigate href="/businesses/{{ $user->business_id }}/dashboard" class="btn navbar-back-btn d-inline-flex align-items-center justify-content-center" title="{{ __('Go back') }}" aria-label="{{ __('Go back') }}">
+        <a wire:navigate.hover href="/businesses/{{ $user->business_id }}/dashboard" class="btn navbar-back-btn d-inline-flex align-items-center justify-content-center" title="{{ __('Go back') }}" aria-label="{{ __('Go back') }}">
             <x-icon name="ArrowLeft" :size="18" :stroke-width="2.2" />
         </a>
     </div>

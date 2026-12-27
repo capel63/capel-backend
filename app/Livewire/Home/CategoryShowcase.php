@@ -4,6 +4,7 @@ namespace App\Livewire\Home;
 
 use App\Models\Category;
 use App\Models\Subcategory;
+use App\Services\GoogleDrive\DriveImageStore;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -32,7 +33,7 @@ class CategoryShowcase extends Component
     #[Computed]
     public function categories(): Collection
     {
-        return Category::active()
+        $categories = Category::active()
             ->inWebsiteOrder()
             ->get(['id', 'name', 'image'])
             ->map(fn (Category $category) => [
@@ -42,6 +43,9 @@ class CategoryShowcase extends Component
                     ? $category->image
                     : null,
             ]);
+        $images = app(DriveImageStore::class)->withoutMissing($categories->pluck('image')->all());
+
+        return $categories->map(fn (array $category, int $index) => ['image' => $images[$index]] + $category);
     }
 
     public function render()

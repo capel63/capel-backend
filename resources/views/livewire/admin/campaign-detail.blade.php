@@ -1,6 +1,6 @@
 <div @if ($campaign?->status === 'sending') wire:poll.4s @endif>
 <x-admin.panel>
-    <link rel="stylesheet" href="/css/admin/campaign-details.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/admin/campaign-details.css') }}" />
     @if (! $campaign)
         <div class="container-fluid px-0 pt-1">
             <div class="alert alert-danger" role="alert">{{ __($error ?: 'Campaign not found.') }}</div>

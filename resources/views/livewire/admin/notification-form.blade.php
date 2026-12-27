@@ -19,7 +19,7 @@
 @endphp
 <div>
 <x-admin.panel>
-    <link rel="stylesheet" href="/css/admin/notification-details.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/admin/notification-details.css') }}" />
 <div @class(['container-fluid flex-grow-1 px-0 pt-1 pb-4', 'notification-details' => $viewOnly])>
     <div @class(['d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4', 'notification-details-heading' => $viewOnly])>
         <div>

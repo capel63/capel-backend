@@ -62,7 +62,7 @@
     style="background-color:#ffffff;border-right:1px solid #e7e7e8;box-shadow:0 0.125rem 0.375rem 0 rgba(0, 0, 0, 0.05);min-height:100vh;width:260px;overflow:hidden;display:flex;flex-direction:column"
 >
     <div class="app-brand demo d-flex align-items-center justify-content-between px-3 py-2 position-relative flex-shrink-0" style="background-color:#ffffff;border-bottom:1px solid #e7e7e8;height:68px">
-        <a wire:navigate href="/admin/dashboard" class="app-brand-link d-flex align-items-center justify-content-center text-decoration-none w-100">
+        <a wire:navigate.hover href="/admin/dashboard" class="app-brand-link d-flex align-items-center justify-content-center text-decoration-none w-100">
             <img src="{{ \App\Models\SiteLogo::activeUrl() }}" alt="Capel Logo" onerror="this.onerror = null; this.src = '{{ config('capel.default_logo') }}'" style="height:42px;max-width:185px;width:auto;object-fit:contain" />
         </a>
         <button type="button" x-on:click.stop="menuOpen = false" class="btn btn-link p-1 text-muted position-absolute end-0 me-3 d-xl-none d-flex align-items-center justify-content-center" style="cursor:pointer;border:none;background:transparent" aria-label="{{ __('Close navigation') }}">
@@ -108,12 +108,12 @@
                         <ul class="capel-submenu" x-show="open ?? ({{ $active ? 'true' : 'false' }} || Boolean(query.trim()))" @if (! $active) x-cloak @endif>
                             @foreach ($children as [$childLabel, $childHref, $childActive])
                                 <li>
-                                    <a wire:navigate href="{{ $childHref }}" @class(['capel-submenu-link', 'is-active' => $childActive]) @if ($childActive) aria-current="page" @endif>{{ __($childLabel) }}</a>
+                                    <a wire:navigate.hover href="{{ $childHref }}" @class(['capel-submenu-link', 'is-active' => $childActive]) @if ($childActive) aria-current="page" @endif>{{ __($childLabel) }}</a>
                                 </li>
                             @endforeach
                         </ul>
                     @else
-                        <a wire:navigate href="{{ $href }}" @if ($active) aria-current="page" @endif class="menu-link text-decoration-none">
+                        <a wire:navigate.hover href="{{ $href }}" @if ($active) aria-current="page" @endif class="menu-link text-decoration-none">
                             <x-icon :name="$icon" :size="20" class="menu-icon me-3" style="stroke-width:2" />
                             <div>{{ $text }}</div>
                         </a>

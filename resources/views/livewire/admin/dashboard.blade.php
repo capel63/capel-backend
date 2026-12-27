@@ -22,7 +22,7 @@
 @endphp
 <div>
 <x-admin.panel>
-    <link rel="stylesheet" href="/css/admin/dashboard.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/admin/dashboard.css') }}" />
     <div class="container-fluid flex-grow-1 px-0 pt-1 pb-4">
         <div class="card border-0 rounded-4 shadow-sm mb-4 overflow-hidden position-relative" style="background:linear-gradient(120deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);box-shadow:0 8px 24px -4px rgba(37, 99, 235, 0.25)">
             <div class="card-body p-3 p-sm-4 p-md-5 position-relative" style="z-index:2">

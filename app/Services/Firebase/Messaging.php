@@ -183,6 +183,7 @@ class Messaging
                 fn (string $token) => $pool->withToken($access)->timeout(30)->post($url, ['message' => ['token' => $token] + $message]),
                 $chunk,
             ));
+            ksort($responses);
             foreach (array_values($responses) as $response) {
                 $results[] = $this->result($response);
             }

@@ -41,13 +41,13 @@
                     @endif
                 @endforeach
                 @foreach ($pages as $href => $label)
-                    <a wire:navigate href="{{ $href }}" @class(['is-active' => $path === $href]) @if ($path === $href) aria-current="page" @endif>{{ __($label) }}</a>
+                    <a wire:navigate.hover href="{{ $href }}" @class(['is-active' => $path === $href]) @if ($path === $href) aria-current="page" @endif>{{ __($label) }}</a>
                 @endforeach
             </nav>
             <div class="capel-header-right">
                 <livewire:language-switcher />
                 <div class="capel-header-actions">
-                    <a wire:navigate href="{{ $businessLogin }}" class="capel-btn-outline-blue">{{ __('Business Login') }}</a>
+                    <a wire:navigate.hover href="{{ $businessLogin }}" class="capel-btn-outline-blue">{{ __('Business Login') }}</a>
                     <a href="{{ config('capel.play_store_url') }}" target="_blank" rel="noopener noreferrer" class="capel-btn-solid-blue">
                         <x-play-store-icon /> {{ __('Get on Play Store') }}
                     </a>
@@ -70,10 +70,10 @@
                 @endif
             @endforeach
             @foreach ($pages as $href => $label)
-                <a wire:navigate href="{{ $href }}" @class(['capel-mobile-link', 'is-active' => $path === $href]) @if ($path === $href) aria-current="page" @endif x-on:click="mobileMenuOpen = false">{{ __($label) }}</a>
+                <a wire:navigate.hover href="{{ $href }}" @class(['capel-mobile-link', 'is-active' => $path === $href]) @if ($path === $href) aria-current="page" @endif x-on:click="mobileMenuOpen = false">{{ __($label) }}</a>
             @endforeach
             <div class="capel-mobile-actions">
-                <a wire:navigate href="{{ $businessLogin }}" x-on:click="mobileMenuOpen = false" class="capel-btn-outline-blue">{{ __('Business Login') }}</a>
+                <a wire:navigate.hover href="{{ $businessLogin }}" x-on:click="mobileMenuOpen = false" class="capel-btn-outline-blue">{{ __('Business Login') }}</a>
                 <a href="{{ config('capel.play_store_url') }}" target="_blank" rel="noopener noreferrer" x-on:click="mobileMenuOpen = false" class="capel-btn-solid-blue">{{ __('Get on Play Store') }}</a>
             </div>
         </nav>

@@ -100,7 +100,7 @@
             :badge="trans_choice(':count Logo|:count Logos', $logoCount, ['count' => $logoCount])" :active="(bool) $activeLogo" href="/admin/settings/system/logos">
             <div class="d-flex align-items-center gap-3 p-2.5 rounded-3 border bg-light-subtle mb-3">
                 <div class="d-flex align-items-center justify-content-center rounded-2 bg-white border px-2 py-1 flex-shrink-0" style="width:96px;height:42px">
-                    <img src="{{ $activeLogo?->image ?: config('capel.default_logo') }}" alt="{{ $activeLogo?->name ?: __('Default Capel Logo') }}" onerror="this.onerror = null; this.src = '{{ config('capel.default_logo') }}'" style="max-height:30px;max-width:84px;object-fit:contain">
+                    <img src="{{ \App\Models\SiteLogo::urlFor($activeLogo?->image) }}" alt="{{ $activeLogo?->name ?: __('Default Capel Logo') }}" onerror="this.onerror = null; this.src = '{{ config('capel.default_logo') }}'" style="max-height:30px;max-width:84px;object-fit:contain">
                 </div>
                 <div class="min-w-0">
                     <div class="small fw-semibold text-heading text-truncate">{{ $activeLogo ? $activeLogo->name : __('Default Capel Logo') }}</div>

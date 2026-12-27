@@ -51,6 +51,25 @@ class DriveImageStore
         return $image;
     }
 
+    public function withoutMissing(array $urls): array
+    {
+        if ($this->drive->accountKey() === null) {
+            return array_map(fn ($url) => $this->fileId($url) === null ? $url : null, $urls);
+        }
+        $prefix = "google-drive-missing:{$this->drive->connectionKey()}:";
+
+        return array_map(function ($url) use ($prefix) {
+            $id = $this->fileId($url);
+
+            return $id !== null && Cache::has($prefix.$id) ? null : $url;
+        }, $urls);
+    }
+
+    private function fileId(?string $url): ?string
+    {
+        return preg_match('#^/(?:api/)?google-drive/[a-z-]+-images/([A-Za-z0-9_-]+)$#', (string) $url, $match) ? $match[1] : null;
+    }
+
     public function put(string $fileId, string $body, string $contentType): void
     {
         $directory = dirname($this->path($fileId, 'bin'));

@@ -34,11 +34,11 @@
 
             <nav aria-label="{{ __('Company') }}">
                 <h4>{{ __('Company') }}</h4>
-                <a wire:navigate href="/about-us">{{ __('About Us') }}</a>
-                <a wire:navigate href="/contact-us">{{ __('Contact Us') }}</a>
-                <a wire:navigate href="/business/login">{{ __('Business Login') }}</a>
-                <a wire:navigate href="/privacy-policy" @if ($activePolicy === 'privacy') aria-current="page" @endif>{{ __('Privacy Policy') }}</a>
-                <a wire:navigate href="/terms-and-conditions" @if ($activePolicy === 'terms') aria-current="page" @endif>{{ __('Terms & Conditions') }}</a>
+                <a wire:navigate.hover href="/about-us">{{ __('About Us') }}</a>
+                <a wire:navigate.hover href="/contact-us">{{ __('Contact Us') }}</a>
+                <a wire:navigate.hover href="/business/login">{{ __('Business Login') }}</a>
+                <a wire:navigate.hover href="/privacy-policy" @if ($activePolicy === 'privacy') aria-current="page" @endif>{{ __('Privacy Policy') }}</a>
+                <a wire:navigate.hover href="/terms-and-conditions" @if ($activePolicy === 'terms') aria-current="page" @endif>{{ __('Terms & Conditions') }}</a>
             </nav>
 
             <div>

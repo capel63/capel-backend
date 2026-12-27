@@ -6,7 +6,7 @@
   data-template="vertical-menu-template-free">
   <head>
     @include('partials.head', ['title' => $title ?? 'Capel Admin'])
-    <link rel="stylesheet" href="/css/business/sweetalert2.min.css" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/css/business/sweetalert2.min.css') }}" />
   </head>
 
   <body data-lang="{{ str_replace('_', '-', app()->getLocale()) }}">

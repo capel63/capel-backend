@@ -14,7 +14,7 @@
     style="background-color:#ffffff;border-right:1px solid #e7e7e8;box-shadow:0 0.125rem 0.375rem 0 rgba(0, 0, 0, 0.05);min-height:100vh;width:260px;overflow:hidden;display:flex;flex-direction:column"
 >
     <div class="app-brand demo d-flex align-items-center justify-content-between px-3 py-2 position-relative" style="background-color:#ffffff;border-bottom:1px solid #e7e7e8;height:68px">
-        <a wire:navigate href="{{ $base }}/dashboard" class="app-brand-link d-flex align-items-center justify-content-center text-decoration-none w-100">
+        <a wire:navigate.hover href="{{ $base }}/dashboard" class="app-brand-link d-flex align-items-center justify-content-center text-decoration-none w-100">
             <img src="{{ \App\Models\SiteLogo::activeUrl() }}" alt="Capel Logo" onerror="this.onerror = null; this.src = '{{ config('capel.default_logo') }}'" style="height:42px;max-width:185px;width:auto;object-fit:contain" />
         </a>
         <button type="button" x-on:click="menuOpen = false" class="btn btn-link p-1 text-muted position-absolute end-0 me-3 d-xl-none d-flex align-items-center justify-content-center" style="cursor:pointer;border:none;background:transparent" aria-label="{{ __('Close business navigation') }}">
@@ -23,7 +23,7 @@
     </div>
 
     <div class="px-3 pt-3 pb-1 flex-shrink-0">
-        <a wire:navigate href="{{ $base }}/dashboard" class="d-flex align-items-center p-2 rounded-3 text-decoration-none business-sidebar-card" style="background-color:#f8fafc;border:1px solid #e2e8f0" title="{{ $business->name }}">
+        <a wire:navigate.hover href="{{ $base }}/dashboard" class="d-flex align-items-center p-2 rounded-3 text-decoration-none business-sidebar-card" style="background-color:#f8fafc;border:1px solid #e2e8f0" title="{{ $business->name }}">
             <div class="d-flex align-items-center justify-content-center rounded-2 me-2 flex-shrink-0" style="width:34px;height:34px;background:linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);box-shadow:0 2px 6px rgba(37, 99, 235, 0.25)">
                 <x-icon name="Store" :size="18" :stroke-width="2.2" color="#ffffff" />
             </div>
@@ -37,7 +37,7 @@
     <ul class="menu-inner list-unstyled mb-0" x-init="$el.querySelector('[aria-current=page]')?.scrollIntoView({ block: 'nearest' })">
         <li class="menu-header small text-uppercase"><span class="menu-header-text">{{ __('MAIN') }}</span></li>
         <li @class(['menu-item', 'active' => $dashboardActive])>
-            <a wire:navigate href="{{ $base }}/dashboard" @if ($dashboardActive) aria-current="page" @endif class="menu-link text-decoration-none">
+            <a wire:navigate.hover href="{{ $base }}/dashboard" @if ($dashboardActive) aria-current="page" @endif class="menu-link text-decoration-none">
                 <x-icon name="LayoutDashboard" :size="20" class="menu-icon me-3" style="stroke-width:2" />
                 <div>{{ __('Dashboard') }}</div>
             </a>
@@ -47,7 +47,7 @@
             <li class="menu-header small text-uppercase"><span class="menu-header-text">{{ __('CATALOG') }}</span></li>
             @if ($canVariations)
                 <li @class(['menu-item', 'active' => $variationsActive])>
-                    <a wire:navigate href="{{ $base }}/variations" @if ($variationsActive) aria-current="page" @endif class="menu-link text-decoration-none">
+                    <a wire:navigate.hover href="{{ $base }}/variations" @if ($variationsActive) aria-current="page" @endif class="menu-link text-decoration-none">
                         <x-icon name="Layers" :size="20" class="menu-icon me-3" style="stroke-width:2" />
                         <div>{{ __('Variations') }}</div>
                     </a>
@@ -55,7 +55,7 @@
             @endif
             @if ($canProducts)
                 <li @class(['menu-item mt-1', 'active' => $productsActive])>
-                    <a wire:navigate href="{{ $base }}/products" @if ($productsActive) aria-current="page" @endif class="menu-link text-decoration-none">
+                    <a wire:navigate.hover href="{{ $base }}/products" @if ($productsActive) aria-current="page" @endif class="menu-link text-decoration-none">
                         <x-icon name="Package" :size="20" class="menu-icon me-3" style="stroke-width:2" />
                         <div>{{ __('Products') }}</div>
                     </a>
