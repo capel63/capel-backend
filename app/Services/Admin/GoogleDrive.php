@@ -19,6 +19,8 @@ final class GoogleDrive
 
     private const ID = 1;
 
+    private const CALLBACK = '/admin/google-drive/callback';
+
     private const STATE = 'admin.google_drive_state';
 
     public static function status(): array
@@ -28,14 +30,30 @@ final class GoogleDrive
 
         return [
             'configured' => (bool) ($settings?->clientId && $settings?->encryptedClientSecret && $settings?->redirectUri),
-            'settings' => $settings ? ['clientId' => $settings->clientId, 'redirectUri' => $settings->redirectUri] : null,
+            'settings' => $settings ? ['clientId' => $settings->clientId, 'redirectUri' => self::redirectUri($settings->redirectUri)] : null,
             'connection' => $connection,
         ];
     }
 
+    public static function secret(): string
+    {
+        $saved = GoogleDriveSetting::find(self::ID)?->encryptedClientSecret;
+        $secret = $saved ? rescue(fn () => TokenCipher::fromConfig()->decrypt($saved), '', false) : '';
+        if ($secret === '') {
+            throw new AdminError('The saved Client Secret could not be read. Enter it again.');
+        }
+
+        return $secret;
+    }
+
     public static function defaultRedirect(): string
     {
-        return url('/api/google-drive/callback');
+        return url(self::CALLBACK);
+    }
+
+    private static function redirectUri(?string $saved): string
+    {
+        return preg_replace('#/api/google-drive/callback/?$#', self::CALLBACK, trim((string) $saved));
     }
 
     private static function validUrl(string $value): bool
@@ -50,7 +68,7 @@ final class GoogleDrive
         $supplied = trim($clientSecret);
         $secret = $supplied !== '' ? $supplied : ($existing ? rescue(fn () => $cipher->decrypt($existing->encryptedClientSecret), '', false) : '');
         $clientId = trim($clientId);
-        $redirectUri = trim($redirectUri);
+        $redirectUri = self::redirectUri($redirectUri);
         if (mb_strlen($clientId) < 10 || mb_strlen($clientId) > 300) {
             throw new AdminError('Enter a valid Google OAuth Client ID.', 'clientId');
         }
@@ -78,14 +96,15 @@ final class GoogleDrive
         if (! $settings?->clientId || $secret === '' || ! $settings->redirectUri) {
             throw new AdminError('Google Drive OAuth is not configured. Save the OAuth details in Settings first.');
         }
-        if (! self::validUrl($settings->redirectUri)) {
+        $redirectUri = self::redirectUri($settings->redirectUri);
+        if (! self::validUrl($redirectUri)) {
             throw new AdminError('The saved Google OAuth redirect URI is invalid.');
         }
-        if (app()->isProduction() && ! str_starts_with(strtolower($settings->redirectUri), 'https://')) {
+        if (app()->isProduction() && ! str_starts_with(strtolower($redirectUri), 'https://')) {
             throw new AdminError('The saved Google OAuth redirect URI must use HTTPS in production.');
         }
 
-        return [$settings->clientId, $secret, $settings->redirectUri];
+        return [$settings->clientId, $secret, $redirectUri];
     }
 
     public static function authorizationUrl(User $actor): string

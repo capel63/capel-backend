@@ -39,7 +39,7 @@
 
     <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/fonts/iconify-icons.css') }}" />
 
-    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/libs/node-waves/node-waves.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/libs/waves/waves.css') }}" />
     <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/css/core.css') }}" />
     <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/css/demo.css') }}" />
 

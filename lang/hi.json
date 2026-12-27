@@ -1,4 +1,5 @@
 {
+    "The saved Client Secret could not be read. Enter it again.": "सेव किया गया Client Secret पढ़ा नहीं जा सका। फिर से दर्ज करें।",
     "% OFF": "% की छूट",
     "(Business Portal)": "(बिज़नेस पोर्टल)",
     "(Mobile App)": "(मोबाइल ऐप)",
@@ -1923,5 +1924,18 @@
     "word": "शब्द",
     "words": "शब्द",
     "⚠️ You have unsaved changes. Click \"Save Policies\" to publish.": "⚠️ आपके बदलाव सेव नहीं हुए हैं। प्रकाशित करने के लिए \"पॉलिसी सेव करें\" पर क्लिक करें।",
-    "Loading...": "लोड हो रहा है..."
+    "Loading...": "लोड हो रहा है...",
+    "Selected": "चुने गए",
+    "Mark Active": "सक्रिय करें",
+    "Mark Inactive": "निष्क्रिय करें",
+    "Do you want to activate them?": "क्या आप इन्हें सक्रिय करना चाहते हैं?",
+    "Do you want to deactivate them?": "क्या आप इन्हें निष्क्रिय करना चाहते हैं?",
+    "Selected categories: :count.": "चुनी गई कैटेगरी: :count.",
+    "Selected subcategories: :count.": "चुनी गई सबकैटेगरी: :count.",
+    "Please select at least one category.": "कम से कम एक कैटेगरी चुनें।",
+    "Please select at least one subcategory.": "कम से कम एक सबकैटेगरी चुनें।",
+    "All selected categories are already :status.": "चुनी गई सभी कैटेगरी पहले से :status हैं।",
+    "All selected subcategories are already :status.": "चुनी गई सभी सबकैटेगरी पहले से :status हैं।",
+    ":count category marked as :status successfully|:count categories marked as :status successfully": ":count कैटेगरी :status हुई|:count कैटेगरी :status हुईं",
+    ":count subcategory marked as :status successfully|:count subcategories marked as :status successfully": ":count सबकैटेगरी :status हुई|:count सबकैटेगरी :status हुईं"
 }

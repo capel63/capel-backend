@@ -86,7 +86,7 @@
                     @forelse ($rows as $index => $product)
                         @php
                             $view = "$base/products/{$product->id}/view";
-                            $thumb = $product->images->first()?->image;
+                            $thumb = \App\Support\WebImage::url($product->images->first()?->image);
                             $hasPrimary = $product->images->contains('isPrimary', 1);
                             $prices = ['mrp' => \App\Services\Business\Products::priceRange($product, 'mrp'), 'salePrice' => \App\Services\Business\Products::priceRange($product, 'salePrice')];
                         @endphp

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\WebImage;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SiteLogo extends CapelModel
@@ -24,7 +25,7 @@ class SiteLogo extends CapelModel
     {
         $image = trim((string) $image);
         if (preg_match('#^/(?:api/)?uploads/(logos/[^/?\#]+)$#i', $image, $match)) {
-            return is_file(config('capel.uploads_path').DIRECTORY_SEPARATOR.rawurldecode($match[1])) ? $image : config('capel.default_logo');
+            return is_file(config('capel.uploads_path').DIRECTORY_SEPARATOR.rawurldecode($match[1])) ? WebImage::url($image) : config('capel.default_logo');
         }
 
         return str_starts_with($image, '/assets/') ? $image : config('capel.default_logo');

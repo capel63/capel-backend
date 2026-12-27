@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Subcategory;
 use App\Models\User;
 use App\Services\ActivityLogger;
+use Illuminate\Support\Facades\DB;
 
 class Subcategories
 {
@@ -79,8 +80,20 @@ class Subcategories
     public static function toggle(User $actor, int $id): Subcategory
     {
         $subcategory = self::find($id);
+
+        return self::changeStatus($actor, $subcategory, $subcategory->status === 1 ? 0 : 1);
+    }
+
+    public static function setStatus(User $actor, array $ids, int $status): int
+    {
+        return DB::transaction(fn () => Subcategory::whereKey($ids)->where('status', '!=', $status)->lockForUpdate()->get()
+            ->each(fn (Subcategory $subcategory) => self::changeStatus($actor, $subcategory, $status))->count());
+    }
+
+    private static function changeStatus(User $actor, Subcategory $subcategory, int $status): Subcategory
+    {
         $before = $subcategory->status === 1 ? 'Active' : 'Inactive';
-        $subcategory->update(['status' => $subcategory->status === 1 ? 0 : 1]);
+        $subcategory->update(['status' => $status]);
         $after = $subcategory->status === 1 ? 'Active' : 'Inactive';
         ActivityLogger::log('STATUS_CHANGE', 'Subcategories', $subcategory->id, "Changed status of subcategory '{$subcategory->name}' to {$after}", $actor->name,
             oldData: ['id' => $subcategory->id, 'name' => $subcategory->name, 'status' => $before],

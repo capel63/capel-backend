@@ -7,6 +7,7 @@ use App\Services\Admin\AdminError;
 use App\Services\Admin\Notifications;
 use App\Services\Firebase\Messaging;
 use App\Support\RichText;
+use App\Support\WebImage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
@@ -247,7 +248,7 @@ class NotificationForm extends Component
     {
         $item = $this->notification();
         $actor = auth('admin')->user();
-        $preview = $this->photo instanceof TemporaryUploadedFile ? $this->photo->temporaryUrl() : ($this->imageRemoved ? null : $item?->image);
+        $preview = $this->photo instanceof TemporaryUploadedFile ? $this->photo->temporaryUrl() : ($this->imageRemoved ? null : WebImage::url($item?->image));
         $heading = $this->viewOnly ? 'Capel - View Notification' : ($this->notificationId ? 'Capel - Edit Notification' : 'Capel - New Notification');
 
         return view('livewire.admin.notification-form', [

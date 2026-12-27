@@ -102,8 +102,20 @@ class Categories
     public static function toggle(User $actor, int $id): Category
     {
         $category = self::find($id);
+
+        return self::changeStatus($actor, $category, $category->status === 1 ? 0 : 1);
+    }
+
+    public static function setStatus(User $actor, array $ids, int $status): int
+    {
+        return DB::transaction(fn () => Category::whereKey($ids)->where('status', '!=', $status)->lockForUpdate()->get()
+            ->each(fn (Category $category) => self::changeStatus($actor, $category, $status))->count());
+    }
+
+    private static function changeStatus(User $actor, Category $category, int $status): Category
+    {
         $before = $category->status === 1 ? 'Active' : 'Inactive';
-        $category->update(['status' => $category->status === 1 ? 0 : 1]);
+        $category->update(['status' => $status]);
         $after = $category->status === 1 ? 'Active' : 'Inactive';
         ActivityLogger::log('STATUS_CHANGE', 'Categories', $category->id, "Changed status of category '{$category->name}' to {$after}", $actor->name,
             oldData: ['status' => $before], newData: ['status' => $after], userId: $actor->id);

@@ -4,7 +4,7 @@
     $canDelete = $actor->can('subcategories.delete');
     $hasActions = $canEdit || $canDelete;
     $avatars = [['#eff6ff', '#2563eb', '#dbeafe'], ['#f0fdf4', '#16a34a', '#bbf7d0'], ['#fef3c7', '#d97706', '#fde68a'], ['#f3e8ff', '#9333ea', '#e9d5ff'], ['#ecfeff', '#0891b2', '#a5f3fc']];
-    $columns = 5 + ($hasActions ? 1 : 0);
+    $columns = 5 + ($hasActions ? 1 : 0) + ($canEdit ? 1 : 0);
 @endphp
 <div>
 <x-admin.panel>
@@ -31,7 +31,10 @@
         <div class="modern-datatable-toolbar">
             <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-3">
                 <div class="d-flex align-items-center flex-wrap gap-2">
-                    <div class="table-filter-pills">
+                    @if ($canEdit)
+                        <x-admin.bulk-status />
+                    @endif
+                    <div class="table-filter-pills" x-data x-show.important="! $wire.selected.length">
                         @foreach (['all' => 'All Subcategories', 'active' => 'Active', 'inactive' => 'Inactive'] as $key => $label)
                             <button type="button" @class(['table-filter-pill-btn', 'active' => $status === $key]) wire:click="setStatus('{{ $key }}')">{{ __($label) }} <span class="pill-count-badge">{{ $counts[$key] }}</span></button>
                         @endforeach
@@ -52,9 +55,12 @@
         </div>
 
         <div class="table-responsive">
-            <table class="modern-table">
+            <table @class(['modern-table', 'has-select' => $canEdit])>
                 <thead>
                     <tr>
+                        @if ($canEdit)
+                            <x-admin.select-all :ids="$rows->pluck('id')" />
+                        @endif
                         <th style="width:60px" class="sortable" wire:click="sortBy('id')"><div class="d-flex align-items-center gap-1"><span>#</span><x-business.sort-icon field="id" :sort="$sort" :direction="$direction" /></div></th>
                         <th class="sortable" wire:click="sortBy('name')"><div class="d-flex align-items-center gap-1"><span>{{ __('Subcategory Name') }}</span><x-business.sort-icon field="name" :sort="$sort" :direction="$direction" /></div></th>
                         <th style="width:200px" class="sortable" wire:click="sortBy('category_id')"><div class="d-flex align-items-center gap-1"><span>{{ __('Category') }}</span><x-business.sort-icon field="category_id" :sort="$sort" :direction="$direction" /></div></th>
@@ -71,6 +77,9 @@
                             [$avatarBg, $avatarColor, $avatarBorder] = $avatars[$item->id % count($avatars)];
                         @endphp
                         <tr wire:key="subcategory-{{ $item->id }}">
+                            @if ($canEdit)
+                                <x-admin.select-row :id="$item->id" :name="$item->name" />
+                            @endif
                             <td><span class="fw-medium text-muted" style="font-size:13px">{{ ($page - 1) * $perPage + $index + 1 }}</span></td>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
@@ -126,11 +135,15 @@
         @include('livewire.admin.partials.subcategory-form')
     @endif
 
-    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askToggle:0' => ['kind' => 'status', 'activate' => false], 'askToggle:1' => ['kind' => 'status', 'activate' => true], 'askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
-    @if ($confirm && $confirm['kind'] === 'status')
-        <x-business.confirm :preview="$preview" :title="__('Are you sure?')" confirm="toggle" cancel="cancelConfirm" :confirm-label="$confirm['activate'] ? 'Yes, activate!' : 'Yes, deactivate!'" :confirm-class="$confirm['activate'] ? 'swal2-custom-primary-btn' : 'swal2-custom-confirm-btn'" :icon-color="$confirm['activate'] ? '#22c55e' : '#f59e0b'" :confirm-icon="$confirm['activate'] ? 'check-circle' : 'ban'">
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askToggle:0' => ['kind' => 'status', 'activate' => false], 'askToggle:1' => ['kind' => 'status', 'activate' => true], 'askBulk:0' => ['kind' => 'bulk', 'activate' => false], 'askBulk:1' => ['kind' => 'bulk', 'activate' => true], 'askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
+    @if ($confirm && in_array($confirm['kind'], ['status', 'bulk'], true))
+        <x-business.confirm :preview="$preview" :title="__('Are you sure?')" :confirm="$confirm['kind'] === 'bulk' ? 'bulkStatus' : 'toggle'" cancel="cancelConfirm" :confirm-label="$confirm['activate'] ? 'Yes, activate!' : 'Yes, deactivate!'" :confirm-class="$confirm['activate'] ? 'swal2-custom-primary-btn' : 'swal2-custom-confirm-btn'" :icon-color="$confirm['activate'] ? '#22c55e' : '#f59e0b'" :confirm-icon="$confirm['activate'] ? 'check-circle' : 'ban'">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
-                {{ $confirm['activate'] ? __('Do you want to activate subcategory ":name"?', ['name' => $confirm['name']]) : __('Do you want to deactivate subcategory ":name"?', ['name' => $confirm['name']]) }}
+                @if ($confirm['kind'] === 'bulk')
+                    {{ __('Selected subcategories: :count.', ['count' => $confirm['name']]) }} {{ $confirm['activate'] ? __('Do you want to activate them?') : __('Do you want to deactivate them?') }}
+                @else
+                    {{ $confirm['activate'] ? __('Do you want to activate subcategory ":name"?', ['name' => $confirm['name']]) : __('Do you want to deactivate subcategory ":name"?', ['name' => $confirm['name']]) }}
+                @endif
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'delete')

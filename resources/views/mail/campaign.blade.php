@@ -1,7 +1,7 @@
 @php
-    $body = $campaign['body_html'];
+    $body = str_replace('src="/api/uploads/campaigns/', 'src="/uploads/campaigns/', $campaign['body_html']);
     if ($embed) {
-        $body = preg_replace_callback('#src="/api/uploads/campaigns/([\w-]+\.(?:png|jpe?g))"#i', function ($match) use ($embed, $message) {
+        $body = preg_replace_callback('#src="/uploads/campaigns/([\w-]+\.(?:png|jpe?g))"#i', function ($match) use ($embed, $message) {
             $file = $embed($match[1]);
 
             return is_file($file) ? 'src="'.$message->embed($file).'"' : $match[0];

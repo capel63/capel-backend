@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Admin\Concerns\BulkStatus;
 use App\Models\Category;
 use App\Models\User;
 use App\Services\Admin\AdminError;
@@ -17,7 +18,7 @@ use Livewire\WithFileUploads;
 #[Layout('layouts::admin')]
 class Categories extends Component
 {
-    use WithFileUploads;
+    use BulkStatus, WithFileUploads;
 
     public string $search = '';
 
@@ -53,6 +54,17 @@ class Categories extends Component
     private function actor(): User
     {
         return auth('admin')->user();
+    }
+
+    protected function bulk(): array
+    {
+        return [
+            'model' => Category::class, 'service' => CategoryService::class,
+            'permission' => 'categories.update', 'denied' => 'You do not have permission to update categories',
+            'none' => 'Please select at least one category.',
+            'done' => ':count category marked as :status successfully|:count categories marked as :status successfully',
+            'same' => 'All selected categories are already :status.',
+        ];
     }
 
     private function allowed(string $permission, string $message): bool
@@ -233,6 +245,7 @@ class Categories extends Component
         }
         try {
             $category = CategoryService::delete($this->actor(), $this->confirm['id']);
+            $this->selected = array_values(array_diff($this->selected, [$category->id]));
             $this->toast('success', __('Category ":name" deleted successfully.', ['name' => $category->name]));
             $this->confirm = null;
         } catch (AdminError $e) {

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Livewire\Admin\Concerns\BulkStatus;
 use App\Models\Subcategory;
 use App\Models\User;
 use App\Services\Admin\AdminError;
@@ -14,6 +15,8 @@ use Livewire\Component;
 #[Layout('layouts::admin')]
 class Subcategories extends Component
 {
+    use BulkStatus;
+
     public string $search = '';
 
     public string $status = 'all';
@@ -45,6 +48,17 @@ class Subcategories extends Component
     private function actor(): User
     {
         return auth('admin')->user();
+    }
+
+    protected function bulk(): array
+    {
+        return [
+            'model' => Subcategory::class, 'service' => SubcategoryService::class,
+            'permission' => 'subcategories.update', 'denied' => 'You do not have permission to update subcategories',
+            'none' => 'Please select at least one subcategory.',
+            'done' => ':count subcategory marked as :status successfully|:count subcategories marked as :status successfully',
+            'same' => 'All selected subcategories are already :status.',
+        ];
     }
 
     private function allowed(string $permission, string $message): bool
@@ -205,6 +219,7 @@ class Subcategories extends Component
         }
         try {
             $subcategory = SubcategoryService::delete($this->actor(), $this->confirm['id']);
+            $this->selected = array_values(array_diff($this->selected, [$subcategory->id]));
             $this->toast('success', __('Subcategory ":name" deleted successfully.', ['name' => $subcategory->name]));
             $this->confirm = null;
         } catch (AdminError $e) {

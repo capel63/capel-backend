@@ -162,7 +162,7 @@
                                                         <div class="d-flex align-items-center gap-1.5 flex-wrap">
                                                             @foreach ($saved as $index => $image)
                                                                 <div class="position-relative rounded border overflow-hidden shadow-xs" wire:key="vimg-{{ $valueId }}-{{ $image['id'] }}" style="width:42px;height:42px;flex-shrink:0;background-color:#f8fafc">
-                                                                    <img src="{{ $image['image'] }}" alt="{{ __('Variation') }} {{ $value['value'] }} {{ $index + 1 }}" class="w-100 h-100 object-fit-cover" />
+                                                                    <img src="{{ \App\Support\WebImage::url($image['image']) }}" alt="{{ __('Variation') }} {{ $value['value'] }} {{ $index + 1 }}" class="w-100 h-100 object-fit-cover" />
                                                                     <button type="button" wire:click="removeVariantImage({{ $valueId }}, 'saved', {{ $index }})" class="position-absolute top-0 end-0 bg-danger text-white border-0 d-flex align-items-center justify-content-center p-0"
                                                                         style="width:16px;height:16px;border-radius:0 0 0 4px;cursor:pointer;line-height:1" title="{{ __('Remove image') }}">
                                                                         <x-icon name="X" :size="10" :stroke-width="3" />
@@ -442,7 +442,7 @@
                                 x-on:drop.prevent="drag = false; $event.dataTransfer.files[0] && $wire.upload('primaryUpload', $event.dataTransfer.files[0])">
                                 <div class="d-flex align-items-center justify-content-center position-relative" style="height:190px;background-color:#f8fafc;border-bottom:1px solid #f1f5f9;cursor:pointer;padding:12px"
                                     x-on:click="$refs.primaryInput.click()" title="{{ __('Click to change primary image') }}">
-                                    <img src="{{ $primaryFile ? $primaryFile->temporaryUrl() : $primaryImage['image'] }}" alt="{{ __('Primary product') }}" style="max-width:100%;max-height:166px;width:auto;height:auto;object-fit:contain;display:block" />
+                                    <img src="{{ $primaryFile ? $primaryFile->temporaryUrl() : \App\Support\WebImage::url($primaryImage['image']) }}" alt="{{ __('Primary product') }}" style="max-width:100%;max-height:166px;width:auto;height:auto;object-fit:contain;display:block" />
                                     <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center text-primary" x-show.important="drag" x-cloak style="background-color:rgba(239, 246, 255, 0.94);z-index:3;pointer-events:none">
                                         <x-icon name="Upload" :size="28" class="mb-2" />
                                         <span class="fw-semibold" style="font-size:13px">{{ __('Drop new image to replace') }}</span>
@@ -514,7 +514,7 @@
                             <div class="d-flex flex-wrap gap-2 pt-1">
                                 @foreach ($additionalImages as $image)
                                     <div class="position-relative rounded-3 border overflow-hidden" wire:key="extra-{{ $image['id'] }}" style="width:80px;height:80px;background-color:#f8fafc;border-color:#e2e8f0">
-                                        <img src="{{ $image['image'] }}" alt="{{ __('Product extra') }}" style="width:100%;height:100%;object-fit:cover;display:block" />
+                                        <img src="{{ \App\Support\WebImage::url($image['image']) }}" alt="{{ __('Product extra') }}" style="width:100%;height:100%;object-fit:cover;display:block" />
                                         <button type="button" class="position-absolute d-flex align-items-center justify-content-center rounded-circle border-0 text-white shadow-sm" style="{{ $removeStyle }}"
                                             wire:click="removeSavedAdditional({{ $image['id'] }})" wire:loading.attr="disabled" wire:target="save" aria-label="{{ __('Remove image') }}" title="{{ __('Remove image') }}">
                                             <x-icon name="X" :size="12" :stroke-width="2.5" />

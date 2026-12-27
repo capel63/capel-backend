@@ -132,7 +132,7 @@ final class ProductDetails
         }
 
         if (str_starts_with($value, '/') && ! str_starts_with($value, '//')) {
-            return $value;
+            return WebImage::url($value);
         }
 
         return self::safeExternalUrl($value);

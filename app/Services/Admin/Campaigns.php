@@ -4,6 +4,7 @@ namespace App\Services\Admin;
 
 use App\Mail\CampaignMail;
 use App\Models\EmailCampaign;
+use App\Models\SiteLogo;
 use App\Models\Subscriber;
 use App\Models\User;
 use App\Services\ActivityLogger;
@@ -117,7 +118,7 @@ final class Campaigns
         $name = Str::uuid().'.'.$extension;
         File::copy($path, $folder.DIRECTORY_SEPARATOR.$name);
 
-        return "/api/uploads/campaigns/{$name}";
+        return "/uploads/campaigns/{$name}";
     }
 
     public static function imageFile(string $name): string
@@ -140,7 +141,7 @@ final class Campaigns
 
     private static function activeLogoUrl(): string
     {
-        $image = (string) \App\Models\SiteLogo::where('status', 1)->orderByDesc('updatedAt')->orderByDesc('id')->value('image');
+        $image = (string) SiteLogo::where('status', 1)->orderByDesc('updatedAt')->orderByDesc('id')->value('image');
 
         return preg_match('/\.(png|jpe?g)$/i', $image) ? $image : '/assets/img/logo.png';
     }

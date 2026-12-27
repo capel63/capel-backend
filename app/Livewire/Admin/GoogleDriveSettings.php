@@ -6,6 +6,7 @@ use App\Services\Admin\AdminError;
 use App\Services\Admin\GoogleDrive;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\Renderless;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -38,6 +39,21 @@ class GoogleDriveSettings extends Component
         }
         $settings = GoogleDrive::status()['settings'];
         $this->fill(['drawer' => true, 'clientId' => $settings['clientId'] ?? '', 'clientSecret' => '', 'redirectUri' => $settings['redirectUri'] ?? GoogleDrive::defaultRedirect(), 'fieldErrors' => []]);
+    }
+
+    #[Renderless]
+    public function revealSecret(): string
+    {
+        if (! auth('admin')->user()->can('google_drive.configure')) {
+            return '';
+        }
+        try {
+            return GoogleDrive::secret();
+        } catch (AdminError $e) {
+            $this->toast('error', $e->getMessage());
+
+            return '';
+        }
     }
 
     public function closeDrawer(): void

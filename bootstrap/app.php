@@ -10,6 +10,7 @@ use App\Http\Middleware\RedirectSignedInAdmin;
 use App\Http\Middleware\RedirectSignedInBusinessUser;
 use App\Http\Middleware\SetLocale;
 use App\Support\ApiJson;
+use App\Support\ErrorPage;
 use App\Support\WrongMethod;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -26,7 +27,6 @@ return Application::configure(basePath: dirname(__DIR__))
         web: [__DIR__.'/../routes/web.php', __DIR__.'/../routes/business.php', __DIR__.'/../routes/admin.php'],
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
-        health: '/up',
         then: function (): void {
             Route::group([], __DIR__.'/../routes/media.php');
         },
@@ -49,7 +49,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, Request $request) {
-            if (! $request->is('api', 'api/*') || $request->is('api/google-drive/callback')) {
+            if (! $request->is('api', 'api/*')) {
                 return $e instanceof MethodNotAllowedHttpException ? WrongMethod::redirect($request) : null;
             }
             if ($e instanceof HttpResponseException) {
@@ -62,4 +62,5 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return ApiJson::response(['success' => false, 'message' => $status >= 500 ? 'Internal Server Error' : ($status === 413 ? 'Request is too large.' : ($status === 400 ? 'Invalid request.' : ($e->getMessage() ?: 'Request failed.')))], $status);
         });
+        $exceptions->respond(ErrorPage::replace(...));
     })->create();

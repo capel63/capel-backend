@@ -97,7 +97,7 @@
     @if ($drawer)
         <style>body { overflow: hidden; }</style>
         <div class="custom-sidepan-backdrop open"></div>
-        <div class="custom-sidepan open" role="dialog" aria-modal="true" aria-labelledby="googleDriveConfigurationTitle" x-data="{ show: false }" x-on:keydown.escape.window="$wire.closeDrawer()">
+        <div class="custom-sidepan open" role="dialog" aria-modal="true" aria-labelledby="googleDriveConfigurationTitle" x-on:keydown.escape.window="$wire.closeDrawer()">
             <div class="custom-sidepan-header">
                 <div class="d-flex align-items-center gap-3">
                     <div class="d-flex align-items-center justify-content-center rounded-circle" style="width:38px;height:38px;background:#dbeafe;color:#2563eb"><x-icon name="Settings" :size="20" /></div>
@@ -117,12 +117,37 @@
                             <div class="invalid-feedback d-block">{{ __($fieldErrors['clientId']) }}</div>
                         @endisset
                     </div>
-                    <div class="form-floating form-floating-outline position-relative mb-3">
+                    <div class="form-floating form-floating-outline position-relative mb-3" x-data="{
+                        show: false,
+                        saved: @js((bool) $settings),
+                        typing: false,
+                        loading: false,
+                        revealed: null,
+                        get secret() { return $wire.clientSecret || (this.saved && ! this.typing ? '•'.repeat(20) : '') },
+                        set secret(value) { this.typing = true; $wire.clientSecret = value.replaceAll('•', '') },
+                        async toggle() {
+                            if (this.loading) return;
+                            if (this.show) {
+                                this.show = false;
+                                if ($wire.clientSecret === this.revealed) $wire.clientSecret = '';
+                                this.revealed = null;
+                                this.typing = false;
+                                return;
+                            }
+                            if (this.saved && ! $wire.clientSecret) {
+                                this.loading = true;
+                                try { this.revealed = await $wire.revealSecret() } finally { this.loading = false }
+                                if (! this.revealed) return;
+                                $wire.clientSecret = this.revealed;
+                            }
+                            this.show = true;
+                        }
+                    }">
                         <input id="googleDriveClientSecret" x-bind:type="show ? 'text' : 'password'" type="password" @class(['form-control', 'is-invalid' => isset($fieldErrors['clientSecret'])]) maxlength="500" autocomplete="new-password"
-                            placeholder="{{ $settings ? '••••••••••••••••••••' : __('Google OAuth Client Secret') }}" required wire:model="clientSecret" x-on:input.debounce.300ms="{{ $clear }}" />
+                            placeholder="{{ __('Google OAuth Client Secret') }}" required x-model="secret" x-on:focus="if (! show) $el.select()" x-on:blur="if (! $wire.clientSecret) typing = false" x-on:input.debounce.300ms="{{ $clear }}" />
                         <label for="googleDriveClientSecret">{{ __('Google OAuth Client Secret') }} <span class="text-danger">*</span></label>
-                        <span role="button" class="password-toggle-btn" x-on:click="show = !show" x-on:mousedown.prevent x-bind:aria-label="show ? @js(__('Hide Client Secret')) : @js(__('Show Client Secret'))">
-                            <span x-show="!show"><x-icon name="Eye" :size="16" /></span><span x-show="show" x-cloak><x-icon name="EyeOff" :size="16" /></span>
+                        <span role="button" class="password-toggle-btn" x-on:click="toggle()" x-on:mousedown.prevent x-bind:aria-label="show ? @js(__('Hide Client Secret')) : @js(__('Show Client Secret'))">
+                            <span x-show="loading" x-cloak class="spinner-border spinner-border-sm"></span><span x-show="!show && !loading"><x-icon name="Eye" :size="16" /></span><span x-show="show" x-cloak><x-icon name="EyeOff" :size="16" /></span>
                         </span>
                         @isset($fieldErrors['clientSecret'])
                             <div class="invalid-feedback d-block">{{ __($fieldErrors['clientSecret']) }}</div>

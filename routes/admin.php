@@ -19,8 +19,6 @@ Route::post('/admin/logout', function (SignIn $signIn) {
     return redirect('/admin/login');
 })->middleware('admin.auth');
 
-Route::get('/api/google-drive/callback', GoogleDriveCallbackController::class)->middleware('admin.auth:google_drive.connect');
-
 Route::middleware('admin.auth')->prefix('admin')->group(function () {
     Route::livewire('/dashboard', Admin\Dashboard::class);
     Route::livewire('/users', Admin\Users::class)->middleware('admin.auth:users.read');
@@ -51,6 +49,7 @@ Route::middleware('admin.auth')->prefix('admin')->group(function () {
     Route::livewire('/settings/system/logos', Admin\SiteLogos::class)->middleware('admin.auth:super');
     Route::livewire('/settings/system/app-specifications', Admin\AppSpecifications::class)->middleware('admin.auth:super');
     Route::livewire('/settings/google-drive', Admin\GoogleDriveSettings::class)->middleware('admin.auth:google_drive.read');
+    Route::get('/google-drive/callback', GoogleDriveCallbackController::class)->middleware('admin.auth:google_drive.connect');
     Route::livewire('/settings/database-backup', Admin\DatabaseBackupSettings::class)->middleware('admin.auth:database_backup.read,google_drive.read');
     Route::livewire('/activities', Admin\Activities::class)->middleware('admin.auth:activities.read');
     Route::livewire('/activities/{id}', Admin\ActivityDetail::class)->middleware('admin.auth:activities.read');

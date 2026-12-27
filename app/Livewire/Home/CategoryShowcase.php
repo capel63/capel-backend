@@ -5,6 +5,7 @@ namespace App\Livewire\Home;
 use App\Models\Category;
 use App\Models\Subcategory;
 use App\Services\GoogleDrive\DriveImageStore;
+use App\Support\WebImage;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -40,7 +41,7 @@ class CategoryShowcase extends Component
                 'id' => $category->id,
                 'name' => $category->name,
                 'image' => is_string($category->image) && str_starts_with($category->image, '/') && ! str_starts_with($category->image, '//')
-                    ? $category->image
+                    ? WebImage::url($category->image)
                     : null,
             ]);
         $images = app(DriveImageStore::class)->withoutMissing($categories->pluck('image')->all());

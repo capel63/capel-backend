@@ -20,7 +20,7 @@ final class SafeHtml
         'attributes' => ['a' => ['href', 'title'], 'img' => ['src', 'alt']],
         'rel' => false,
         'protocolRelative' => false,
-        'image' => '#^/api/uploads/campaigns/[\w-]+\.(?:png|jpe?g)$#i',
+        'image' => '#^(?:/api)?/uploads/campaigns/[\w-]+\.(?:png|jpe?g)$#i',
     ];
 
     private const DROPPED = ['script', 'style', 'textarea', 'option', 'noscript'];

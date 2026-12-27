@@ -1,5 +1,5 @@
 @php
-    $preview = $photo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile ? $photo->temporaryUrl() : (! $imageRemoved ? $editing?->image : null);
+    $preview = $photo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile ? $photo->temporaryUrl() : (! $imageRemoved ? \App\Support\WebImage::url($editing?->image) : null);
 @endphp
 <style>body { overflow: hidden; }</style>
 <div class="custom-sidepan-backdrop open"></div>

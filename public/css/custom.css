@@ -6484,3 +6484,159 @@ html[lang='gu'] body {
   height: auto;
   border-radius: 8px;
 }
+
+.bulk-status-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  animation: bulk-status-in 0.18s ease-out;
+}
+
+@keyframes bulk-status-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.bulk-status-selected,
+.bulk-status-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  border: 1px solid;
+  border-radius: 8px !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bulk-status-selected {
+  gap: 8px;
+  padding: 0 8px;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.bulk-status-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px !important;
+  background: linear-gradient(270deg, #2563eb 0%, #3b82f6 100%);
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.bulk-status-clear {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  border-radius: 6px !important;
+  background: transparent;
+  color: #3b82f6;
+  transition: background-color 0.15s ease;
+}
+
+.bulk-status-clear:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.bulk-status-btn {
+  gap: 6px;
+  padding: 0 14px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bulk-status-btn.is-active {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.bulk-status-btn.is-active:hover {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(5, 150, 105, 0.28);
+}
+
+.bulk-status-btn.is-inactive {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.bulk-status-btn.is-inactive:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.28);
+}
+
+.bulk-status-btn:focus-visible,
+.bulk-status-clear:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulk-status-bar {
+    animation: none;
+  }
+}
+
+.modern-table.has-select .form-check-input:not(:checked):not(:indeterminate) {
+  border: 1.5px solid #cbd5e1;
+}
+
+.modern-table.has-select tbody tr:has(td .form-check-input:checked) td {
+  background-color: #eff6ff !important;
+}
+
+@media (max-width: 767.98px) {
+  .bulk-status-bar {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .bulk-status-selected,
+  .bulk-status-btn {
+    height: 35px;
+    font-size: 12px;
+  }
+
+  .bulk-status-selected {
+    gap: 5px;
+    padding: 0 4px 0 6px;
+  }
+
+  .bulk-status-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .bulk-status-label {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .modern-table.has-select thead th,
+  .modern-table.has-select tbody td {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}

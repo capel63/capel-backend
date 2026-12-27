@@ -86,7 +86,7 @@
                         <tr wire:key="logo-{{ $item->id }}">
                             <td class="text-muted fw-medium" style="font-size:13px;white-space:nowrap">{{ ($currentPage - 1) * $perPage + $index + 1 }}</td>
                             <td>
-                                <a href="{{ $item->image }}" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center justify-content-center p-1.5 rounded-2 border overflow-hidden" title="{{ __('Click to view full logo') }}" aria-label="{{ __('Open :name in a new tab', ['name' => $item->name]) }}"
+                                <a href="{{ \App\Support\WebImage::url($item->image) }}" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center justify-content-center p-1.5 rounded-2 border overflow-hidden" title="{{ __('Click to view full logo') }}" aria-label="{{ __('Open :name in a new tab', ['name' => $item->name]) }}"
                                     style="width:108px;height:44px;{{ $dots }};background-size:10px 10px;border-color:{{ $isActive ? '#86efac' : '#e2e8f0' }} !important;cursor:pointer">
                                     <img src="{{ \App\Models\SiteLogo::urlFor($item->image) }}" alt="{{ $item->name }}" onerror="this.onerror = null; this.src = '{{ $default }}'" loading="lazy" decoding="async" style="max-width:94px;max-height:32px;object-fit:contain">
                                 </a>

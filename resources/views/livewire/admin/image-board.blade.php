@@ -4,7 +4,7 @@
     $canEdit = $actor->can($config['permission'].'.update');
     $canDelete = $actor->can($config['permission'].'.delete');
     $hasActions = $canEdit || $canDelete;
-    $preview = $photo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile ? $photo->temporaryUrl() : (! $imageRemoved ? $editing?->image : null);
+    $preview = $photo instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile ? $photo->temporaryUrl() : (! $imageRemoved ? \App\Support\WebImage::url($editing?->image) : null);
 @endphp
 <div @if ($pendingImages) wire:poll.10s @endif>
 <x-admin.panel>
@@ -92,10 +92,10 @@
                             </td>
                             <td><span class="badge bg-label-primary px-2 py-1 font-monospace fw-semibold" style="letter-spacing:0.5px">{{ $item->code }}</span></td>
                             <td>
-                                <a href="{{ $item->image }}" target="_blank" rel="noopener noreferrer" @class(['banner-image-preview-trigger', 'd-inline-flex align-items-center justify-content-center p-0 rounded-2 border overflow-hidden' => $config['kind'] === 'banner'])
+                                <a href="{{ \App\Support\WebImage::url($item->image) }}" target="_blank" rel="noopener noreferrer" @class(['banner-image-preview-trigger', 'd-inline-flex align-items-center justify-content-center p-0 rounded-2 border overflow-hidden' => $config['kind'] === 'banner'])
                                     title="{{ __('Click to view full banner') }}" aria-label="{{ __('Open :name in a new tab', ['name' => $categoryName ?: $config['entity'].' #'.$item->id]) }}"
                                     @if ($config['kind'] === 'banner') style="width:74px;height:42px;background-color:#f8fafc;border-color:#e2e8f0;cursor:pointer" @endif>
-                                    <img src="{{ $item->image }}" alt="" class="banner-table-image" loading="lazy" decoding="async" @if ($config['kind'] === 'banner') style="width:100%;height:100%;object-fit:cover" @endif>
+                                    <img src="{{ \App\Support\WebImage::url($item->image) }}" alt="" class="banner-table-image" loading="lazy" decoding="async" @if ($config['kind'] === 'banner') style="width:100%;height:100%;object-fit:cover" @endif>
                                 </a>
                             </td>
                             <td>

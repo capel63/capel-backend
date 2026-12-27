@@ -1,4 +1,5 @@
 {
+    "The saved Client Secret could not be read. Enter it again.": "સેવ કરેલો Client Secret વાંચી શકાયો નથી. ફરી દાખલ કરો.",
     "% OFF": "% છૂટ",
     "(Business Portal)": "(બિઝનેસ પોર્ટલ)",
     "(Mobile App)": "(મોબાઇલ ઍપ)",
@@ -1923,5 +1924,18 @@
     "word": "શબ્દ",
     "words": "શબ્દો",
     "⚠️ You have unsaved changes. Click \"Save Policies\" to publish.": "⚠️ ફેરફારો સેવ થયા નથી. પ્રકાશિત કરવા \"પોલિસી સેવ કરો\" ક્લિક કરો.",
-    "Loading...": "લોડ થઈ રહ્યું છે..."
+    "Loading...": "લોડ થઈ રહ્યું છે...",
+    "Selected": "પસંદ કરેલ",
+    "Mark Active": "સક્રિય કરો",
+    "Mark Inactive": "નિષ્ક્રિય કરો",
+    "Do you want to activate them?": "શું તમે તેમને સક્રિય કરવા માંગો છો?",
+    "Do you want to deactivate them?": "શું તમે તેમને નિષ્ક્રિય કરવા માંગો છો?",
+    "Selected categories: :count.": "પસંદ કરેલી કેટેગરી: :count.",
+    "Selected subcategories: :count.": "પસંદ કરેલી સબકેટેગરી: :count.",
+    "Please select at least one category.": "ઓછામાં ઓછી એક કેટેગરી પસંદ કરો.",
+    "Please select at least one subcategory.": "ઓછામાં ઓછી એક સબકેટેગરી પસંદ કરો.",
+    "All selected categories are already :status.": "પસંદ કરેલી બધી કેટેગરી પહેલેથી :status છે.",
+    "All selected subcategories are already :status.": "પસંદ કરેલી બધી સબકેટેગરી પહેલેથી :status છે.",
+    ":count category marked as :status successfully|:count categories marked as :status successfully": ":count કેટેગરી :status થઈ|:count કેટેગરી :status થઈ",
+    ":count subcategory marked as :status successfully|:count subcategories marked as :status successfully": ":count સબકેટેગરી :status થઈ|:count સબકેટેગરી :status થઈ"
 }
