@@ -1,6 +1,5 @@
 @php
     use App\Support\RichText;
-    use Illuminate\Support\Js;
 
     $preview = fn (string $html) => preg_replace('#</?a\b[^>]*>#i', '', RichText::clean($html));
     $specCount = $specifications->count();
@@ -29,28 +28,31 @@
             @endif
         </x-admin.setting-card>
 
-        @foreach (['notice_popup' => ['Notice Popup', 'Share a notice or information with a redirect button.'], 'business_notice_popup' => ['Business Notice Popup', 'Share a notice with selected businesses only.']] as $key => [$heading, $description])
-            @php
-                $popup = $popups[$key];
-                $count = count($popup['business_ids'] ?? []);
-            @endphp
-            <x-admin.setting-card icon="Bell" :title="__($heading)" :description="__($description)" :footer="__('Click to configure popup')"
-                :badge="$popup['title'] ? __('Active') : __('Inactive')" :active="(bool) $popup['title']" click="openPopup('{{ $key }}')">
-                @if ($popup['title'])
-                    <div class="text-secondary rich-text-preview-content mb-3" style="overflow:hidden;overflow-wrap:anywhere">
-                        <div class="fw-semibold text-heading small mb-1 text-truncate">{{ $popup['title'] }}</div>
-                        @if ($key === 'business_notice_popup')
-                            <div class="small text-primary fw-medium mb-1">{{ trans_choice('Shown to :count business|Shown to :count businesses', $count, ['count' => $count]) }}</div>
-                        @endif
-                        @if ($popup['content'])
-                            <div style="{{ $clamp }}">{!! $preview($popup['content']) !!}</div>
-                        @endif
-                    </div>
-                @else
-                    <p class="text-muted small mb-3">{{ __('No popup added yet.') }}</p>
-                @endif
-            </x-admin.setting-card>
-        @endforeach
+        <x-admin.setting-card icon="Bell" :title="__('Notice Popup')" :description="__('Share a notice or information with a redirect button.')" :footer="__('Click to configure popup')"
+            :badge="$popup['title'] ? __('Active') : __('Inactive')" :active="(bool) $popup['title']" click="openPopup">
+            @if ($popup['title'])
+                <div class="text-secondary rich-text-preview-content mb-3" style="overflow:hidden;overflow-wrap:anywhere">
+                    <div class="fw-semibold text-heading small mb-1 text-truncate">{{ $popup['title'] }}</div>
+                    @if ($popup['content'])
+                        <div style="{{ $clamp }}">{!! $preview($popup['content']) !!}</div>
+                    @endif
+                </div>
+            @else
+                <p class="text-muted small mb-3">{{ __('No popup added yet.') }}</p>
+            @endif
+        </x-admin.setting-card>
+
+        <x-admin.setting-card icon="Bell" :title="__('Business Notice Popup')" :description="__('Share different notices with selected businesses.')" :footer="__('Click to manage popups')"
+            :badge="$businessPopupCounts['all'] > 0 ? __(':count Active', ['count' => $businessPopupCounts['active']]) : __('Empty')" :active="$businessPopupCounts['active'] > 0" href="/admin/settings/system/business-notice-popups">
+            @forelse ($businessPopups as $item)
+                <div class="d-flex align-items-center justify-content-between gap-3 mb-2" style="font-size:13px" wire:key="business-popup-{{ $item->id }}">
+                    <span class="d-flex align-items-center gap-2 min-w-0"><span class="status-dot flex-shrink-0 {{ $item->status === 1 ? 'active' : 'inactive' }}"></span><span class="fw-medium text-heading text-truncate">{{ $item->title }}</span></span>
+                    <span class="small text-muted flex-shrink-0">{{ trans_choice(':count business|:count businesses', $item->businesses_count, ['count' => $item->businesses_count]) }}</span>
+                </div>
+            @empty
+                <p class="text-muted small mb-3">{{ __('No popup added yet.') }}</p>
+            @endforelse
+        </x-admin.setting-card>
 
         <x-admin.setting-card icon="Sliders" :title="__('App Specifications')" :description="__('Configure application specification key and value pairs.')" :footer="__('Click to configure specifications')"
             :badge="$specCount > 0 ? trans_choice(':count Item|:count Items', $specCount, ['count' => $specCount]) : __('Empty')" :active="$specCount > 0" href="/admin/settings/system/app-specifications">
@@ -168,95 +170,15 @@
                 </div>
             </form>
         </div>
-    @elseif (in_array($panel, ['notice_popup', 'business_notice_popup'], true))
-        @php
-            $withBusinesses = $panel === 'business_notice_popup';
-        @endphp
+    @elseif ($panel === 'notice_popup')
         <div class="custom-sidepan open" role="dialog" aria-modal="true" aria-labelledby="noticePopupEditorTitle" x-data x-on:keydown.escape.window="$wire.closePanel()">
             <div class="custom-sidepan-header">
-                <div class="d-flex align-items-center gap-3"><x-icon name="Bell" :size="22" class="text-primary" /><div><h5 id="noticePopupEditorTitle" class="fw-semibold fs-6 mb-0">{{ $withBusinesses ? __('Business Notice Popup') : __('Notice Popup') }}</h5><small class="text-muted">{{ __('Configure your notice or information popup') }}</small></div></div>
+                <div class="d-flex align-items-center gap-3"><x-icon name="Bell" :size="22" class="text-primary" /><div><h5 id="noticePopupEditorTitle" class="fw-semibold fs-6 mb-0">{{ __('Notice Popup') }}</h5><small class="text-muted">{{ __('Configure your notice or information popup') }}</small></div></div>
                 <button type="button" class="btn btn-sm btn-icon btn-text-secondary rounded-circle text-muted p-1" aria-label="{{ __('Close') }}" wire:click="closePanel" style="border:none;background:transparent;cursor:pointer"><x-icon name="X" :size="20" /></button>
             </div>
             <form wire:submit="savePopup" novalidate class="d-flex flex-column flex-grow-1 overflow-hidden m-0">
                 <div class="custom-sidepan-body">
-                    @if ($withBusinesses)
-                        <div class="position-relative mb-3"
-                            x-data="{
-                                open: false,
-                                query: '',
-                                selected: $wire.entangle('popupBusinessIds'),
-                                options: {{ Js::from($businessOptions) }},
-                                get filtered() { const q = this.query.trim().toLowerCase(); return q ? this.options.filter((item) => item.name.toLowerCase().includes(q) || String(item.business_id).toLowerCase().includes(q)) : this.options },
-                                get chosen() { return this.selected.map((id) => this.options.find((item) => item.id === id)).filter(Boolean) },
-                                get allShown() { return this.filtered.length > 0 && this.filtered.every((item) => this.selected.includes(item.id)) },
-                                get summary() {
-                                    if (!this.selected.length) return {{ Js::from(__('Select businesses')) }};
-                                    return this.chosen.length === 1 ? this.chosen[0].name : {{ Js::from(__(':count selected out of :total')) }}.replace(':count', this.chosen.length).replace(':total', this.options.length);
-                                },
-                                toggle(id) { this.selected = this.selected.includes(id) ? this.selected.filter((item) => item !== id) : [...this.selected, id] },
-                                toggleAll() { const ids = this.filtered.map((item) => item.id); this.selected = this.allShown ? this.selected.filter((id) => !ids.includes(id)) : [...new Set([...this.selected, ...ids])] }
-                            }"
-                            x-on:click.outside="open = false" x-on:keydown.escape.stop="open = false">
-                            <div class="form-floating form-floating-outline position-relative role-floating-select" x-bind:class="{ 'is-open': open }">
-                                <div id="noticeBusinesses" role="combobox" tabindex="0" aria-haspopup="listbox" x-bind:aria-expanded="open ? 'true' : 'false'"
-                                    @class(['form-control custom-searchable-select d-flex align-items-center justify-content-between text-start', 'is-invalid' => isset($popupErrors['business_ids'])]) x-bind:class="{ 'is-open': open }"
-                                    style="cursor:pointer" x-on:click="open = !open; if (open) $nextTick(() => $refs.businessSearch.focus())" x-on:keydown.enter.prevent="open = true">
-                                    <span class="text-truncate" x-bind:class="selected.length ? 'fw-medium text-heading' : 'text-muted'" style="min-width:0" x-text="summary"></span>
-                                    <div class="d-flex align-items-center gap-2 flex-shrink-0 ms-2">
-                                        <span role="button" class="text-muted d-flex align-items-center" title="{{ __('Clear selection') }}" aria-label="{{ __('Clear selection') }}" x-show.important="selected.length" x-on:click.stop="selected = []"><x-icon name="X" :size="14" /></span>
-                                        <x-icon name="ChevronDown" :size="16" class="text-muted" x-bind:style="{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }" />
-                                    </div>
-                                </div>
-                                <label for="noticeBusinesses">{{ __('Businesses') }} <span class="text-danger">*</span></label>
-                            </div>
-                            @isset($popupErrors['business_ids'])
-                                <div class="invalid-feedback d-block">{{ __($popupErrors['business_ids']) }}</div>
-                            @endisset
-                            <template x-if="open">
-                                <div class="position-absolute start-0 end-0 bg-white border rounded-3 shadow-lg" data-smart-dropdown="true" style="top:100%;margin-top:4px;z-index:1050;border-color:#e2e8f0;overflow:hidden">
-                                    <div class="p-2 border-bottom position-relative bg-white">
-                                        <x-icon name="Search" :size="15" class="text-muted position-absolute" style="left:18px;top:50%;transform:translateY(-50%);pointer-events:none;z-index:2" />
-                                        <input x-ref="businessSearch" type="text" class="form-control role-dropdown-search-input" placeholder="{{ __('Search businesses...') }}" aria-label="{{ __('Search businesses') }}" x-model="query" />
-                                        <button type="button" class="role-dropdown-search-clear-btn" title="{{ __('Clear search') }}" aria-label="{{ __('Clear search') }}" x-show="query" x-on:click="query = ''; $refs.businessSearch.focus()"><x-icon name="X" :size="15" /></button>
-                                    </div>
-                                    <div role="listbox" aria-multiselectable="true" style="max-height:240px;overflow-y:auto">
-                                        <div class="px-3 py-3 small text-muted" x-show="!filtered.length">{{ __('No businesses found.') }}</div>
-                                        <template x-if="filtered.length">
-                                            <div role="option" x-bind:aria-selected="allShown" class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom" x-bind:class="allShown ? 'bg-primary-subtle text-primary fw-semibold' : 'text-heading fw-medium'" style="font-size:13.5px;cursor:pointer" x-on:click="toggleAll()">
-                                                <span x-text="(allShown ? {{ Js::from(__('Deselect all')) }} : {{ Js::from(__('Select all')) }}) + (query.trim() ? {{ Js::from(' '.__('shown')) }} : '')"></span>
-                                                <x-icon name="Check" :size="16" class="text-primary flex-shrink-0" x-show="allShown" />
-                                            </div>
-                                        </template>
-                                        <template x-for="item in filtered" x-bind:key="item.id">
-                                            <div role="option" x-bind:aria-selected="selected.includes(item.id)" class="d-flex align-items-center justify-content-between px-3 py-2 custom-dropdown-list-item" x-bind:class="selected.includes(item.id) ? 'bg-primary-subtle text-primary fw-semibold' : 'text-heading'" style="font-size:13.5px;cursor:pointer;transition:background-color 0.15s ease" x-on:click="toggle(item.id)">
-                                                <div class="d-flex flex-column text-truncate">
-                                                    <span class="text-truncate fw-medium" style="font-size:13px" x-text="item.name"></span>
-                                                    <small class="text-muted text-truncate" style="font-size:11.5px" x-text="item.business_id"></small>
-                                                </div>
-                                                <x-icon name="Check" :size="16" class="text-primary flex-shrink-0" x-show="selected.includes(item.id)" />
-                                            </div>
-                                        </template>
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
-                    @endif
-                    <div class="form-floating form-floating-outline mb-3">
-                        <input id="noticeTitle" name="title" @class(['form-control', 'is-invalid' => isset($popupErrors['title'])]) placeholder="{{ __('Title') }}" required maxlength="150" wire:model="popupTitle" x-on:input.debounce.300ms="$el.classList.contains('is-invalid') && $wire.$commit()" />
-                        <label for="noticeTitle">{{ __('Title') }} <span class="text-danger">*</span></label>
-                        @isset($popupErrors['title'])<div id="noticeTitleError" class="invalid-feedback d-block">{{ __($popupErrors['title']) }}</div>@endisset
-                    </div>
-                    <x-business.rich-text wire:model="popupContent" id="noticeContent" label="Content" required :min-height="220" :max-length="5000" :error="$popupErrors['content'] ?? null" />
-                    <div class="form-floating form-floating-outline mt-3 mb-3">
-                        <input id="noticeButton" name="button_text" @class(['form-control', 'is-invalid' => isset($popupErrors['button_text'])]) placeholder="{{ __('Button Text') }}" maxlength="80" wire:model="popupButton" x-on:input.debounce.300ms="$el.classList.contains('is-invalid') && $wire.$commit()" />
-                        <label for="noticeButton">{{ __('Button Text') }}</label>
-                        @isset($popupErrors['button_text'])<div id="noticeButtonError" class="invalid-feedback d-block">{{ __($popupErrors['button_text']) }}</div>@endisset
-                    </div>
-                    <div class="form-floating form-floating-outline mb-3">
-                        <input id="noticeUrl" name="redirect_url" type="url" @class(['form-control', 'is-invalid' => isset($popupErrors['redirect_url'])]) placeholder="https://example.com" maxlength="2048" wire:model="popupUrl" x-on:input.debounce.300ms="$el.classList.contains('is-invalid') && $wire.$commit()" />
-                        <label for="noticeUrl">{{ __('Redirect URL') }}</label>
-                        @isset($popupErrors['redirect_url'])<div id="noticeUrlError" class="invalid-feedback d-block">{{ __($popupErrors['redirect_url']) }}</div>@endisset
-                    </div>
+                    @include('livewire.admin.partials.popup-fields')
                 </div>
                 <div class="custom-sidepan-footer">
                     <button type="button" class="btn btn-sidepan-cancel" wire:click="closePanel" wire:loading.attr="disabled" wire:target="savePopup"><x-icon name="RotateCcw" :size="15" class="me-2" />{{ __('Cancel') }}</button>

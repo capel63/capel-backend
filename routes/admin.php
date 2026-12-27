@@ -46,6 +46,7 @@ Route::middleware('admin.auth')->prefix('admin')->group(function () {
     Route::livewire('/notifications/{notificationId}', Admin\NotificationForm::class)->whereNumber('notificationId')->defaults('viewOnly', true)->middleware('admin.auth:notifications.read');
     Route::livewire('/settings/system', Admin\SystemSettings::class)->middleware('admin.auth:super');
     Route::livewire('/settings/system/website-faqs', Admin\WebsiteFaqs::class)->middleware('admin.auth:super');
+    Route::livewire('/settings/system/business-notice-popups', Admin\BusinessNoticePopups::class)->middleware('admin.auth:super');
     Route::livewire('/settings/system/logos', Admin\SiteLogos::class)->middleware('admin.auth:super');
     Route::livewire('/settings/system/app-specifications', Admin\AppSpecifications::class)->middleware('admin.auth:super');
     Route::livewire('/settings/google-drive', Admin\GoogleDriveSettings::class)->middleware('admin.auth:google_drive.read');

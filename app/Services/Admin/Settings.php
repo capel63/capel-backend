@@ -2,7 +2,6 @@
 
 namespace App\Services\Admin;
 
-use App\Models\Business;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\ActivityLogger;
@@ -11,8 +10,6 @@ use Illuminate\Support\Str;
 
 class Settings
 {
-    public const POPUPS = ['notice_popup' => 'notice popup', 'business_notice_popup' => 'business notice popup'];
-
     private const EMAIL = '/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/';
 
     public static function announcement(): array
@@ -41,17 +38,15 @@ class Settings
         return ['announcement' => $value, 'status' => $status];
     }
 
-    public static function popup(string $key): array
+    public static function popup(): array
     {
-        $value = json_decode((string) Setting::valueOf($key), true);
+        $value = json_decode((string) Setting::valueOf('notice_popup'), true);
 
-        return is_array($value) ? $value + ['title' => '', 'content' => '', 'button_text' => '', 'redirect_url' => ''] : ['title' => '', 'content' => '', 'button_text' => '', 'redirect_url' => ''];
+        return (is_array($value) ? $value : []) + ['title' => '', 'content' => '', 'button_text' => '', 'redirect_url' => ''];
     }
 
-    public static function savePopup(User $actor, string $key, array $input): array
+    public static function popupFields(array $input): array
     {
-        $label = self::POPUPS[$key];
-        $withBusinesses = $key === 'business_notice_popup';
         $title = trim((string) ($input['title'] ?? ''));
         $content = (string) ($input['content'] ?? '');
         if ($title === '' || trim($content) === '') {
@@ -62,33 +57,31 @@ class Settings
         if (($button === '') !== ($destination === '')) {
             throw new AdminError('Enter both button text and a redirect URL, or leave both blank.');
         }
+        if ($destination !== '') {
+            if (! self::validUrl($destination)) {
+                throw new AdminError('Enter a valid http or https redirect URL.');
+            }
+            $destination = self::href($destination);
+        }
         if (mb_strlen($title) > 150 || mb_strlen($button) > 80 || mb_strlen($destination) > 2048 || strlen($content) > 20000) {
             throw new AdminError('Popup fields exceed the allowed length.');
-        }
-        if ($destination !== '' && ! self::validUrl($destination)) {
-            throw new AdminError('Enter a valid http or https redirect URL.');
-        }
-        $ids = null;
-        if ($withBusinesses) {
-            $ids = $input['business_ids'] ?? null;
-            if (! is_array($ids) || ! $ids || count($ids) > 10000 || collect($ids)->contains(fn ($id) => ! is_int($id) || $id < 1)) {
-                throw new AdminError('Select at least one business.');
-            }
-            $ids = array_values(array_unique($ids));
-            if (Business::whereIn('id', $ids)->count() !== count($ids)) {
-                throw new AdminError('One or more selected businesses were not found.');
-            }
         }
         $html = SafeHtml::clean($content);
         $text = SafeHtml::text($html);
         if ($text === '' || mb_strlen($text) > 5000) {
             throw new AdminError('Message must contain 1 to 5000 text characters.');
         }
-        $popup = ['title' => $title, 'content' => $html, 'button_text' => $button, 'redirect_url' => $destination === '' ? '' : self::href($destination)] + ($withBusinesses ? ['business_ids' => $ids] : []) + ['revision' => (string) Str::uuid()];
-        $previous = Setting::where('key', $key)->first();
-        $setting = self::put($key, json_encode($popup, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+
+        return ['title' => $title, 'content' => $html, 'button_text' => $button, 'redirect_url' => $destination];
+    }
+
+    public static function savePopup(User $actor, array $input): array
+    {
+        $popup = self::popupFields($input) + ['revision' => (string) Str::uuid()];
+        $previous = Setting::where('key', 'notice_popup')->first();
+        $setting = self::put('notice_popup', json_encode($popup, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
         $iso = fn ($date) => $date?->copy()->utc()->format('Y-m-d\TH:i:s.v\Z');
-        ActivityLogger::log('UPDATE', 'Settings', $setting->id, "Updated {$label}", $actor->name,
+        ActivityLogger::log('UPDATE', 'Settings', $setting->id, 'Updated notice popup', $actor->name,
             oldData: $previous ? ['id' => $previous->id, 'key' => $previous->key, 'value' => $previous->value, 'createdAt' => $iso($previous->createdAt), 'updatedAt' => $iso($previous->updatedAt)] : null,
             newData: $popup, userId: $actor->id);
 
@@ -118,11 +111,6 @@ class Settings
             newData: ['key' => $setting->key, 'value' => $setting->value], userId: $actor->id);
 
         return $emails;
-    }
-
-    public static function businessOptions(): array
-    {
-        return Business::orderBy('name')->get(['id', 'business_id', 'name'])->map(fn ($business) => ['id' => $business->id, 'business_id' => $business->business_id, 'name' => $business->name])->all();
     }
 
     public static function validUrl(string $url): bool
