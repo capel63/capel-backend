@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\Firebase\NotificationQueue;
-use Illuminate\Console\Command;
 
-class SendNotifications extends Command
+class SendNotifications extends SingleRunCommand
 {
     protected $signature = 'capel:send-notifications';
 

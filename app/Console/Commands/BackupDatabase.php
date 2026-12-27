@@ -2,11 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\Admin\AdminError;
 use App\Services\Admin\DatabaseBackups;
-use Illuminate\Console\Command;
 
-class BackupDatabase extends Command
+class BackupDatabase extends SingleRunCommand
 {
     protected $signature = 'capel:backup-database';
 

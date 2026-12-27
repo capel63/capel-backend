@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\GoogleDrive\ImageSync;
-use Illuminate\Console\Command;
 
-class SyncImages extends Command
+class SyncImages extends SingleRunCommand
 {
     protected $signature = 'capel:sync-images {kind : category, banner or slider} {--max=100 : The most jobs to process in this run}';
 

@@ -58,7 +58,7 @@
     id="layout-menu"
     class="layout-menu menu-vertical menu"
     x-bind:class="{ 'mobile-open': menuOpen }"
-    x-data="{ query: '', matches(text) { return !this.query.trim() || text.toLowerCase().includes(this.query.trim().toLowerCase()) } }"
+    x-data="{ query: '', matches(text) { return !this.query.trim() || text.toLowerCase().includes(this.query.trim().toLowerCase()) }, heading(text) { return text.toLowerCase().startsWith(this.query.trim().toLowerCase()) } }"
     style="background-color:#ffffff;border-right:1px solid #e7e7e8;box-shadow:0 0.125rem 0.375rem 0 rgba(0, 0, 0, 0.05);min-height:100vh;width:260px;overflow:hidden;display:flex;flex-direction:column"
 >
     <div class="app-brand demo d-flex align-items-center justify-content-between px-3 py-2 position-relative flex-shrink-0" style="background-color:#ffffff;border-bottom:1px solid #e7e7e8;height:68px">
@@ -84,9 +84,10 @@
         @foreach ($sections as [$header, $items])
             @php
                 $headerText = __($header);
-                $texts = collect($items)->map(fn ($item) => __($item[0]))->all();
+                $words = fn ($item) => array_map(fn ($label) => __($label), [$item[0], ...array_column($item[5] ?? [], 0)]);
+                $texts = collect($items)->flatMap($words)->all();
             @endphp
-            <li class="menu-header small text-uppercase" x-show="matches(@js($headerText)) || {{ \Illuminate\Support\Js::from($texts) }}.some((text) => matches(text))">
+            <li class="menu-header small text-uppercase" x-show.important="heading(@js($headerText)) || {{ \Illuminate\Support\Js::from($texts) }}.some((text) => matches(text))">
                 <span class="menu-header-text">{{ $headerText }}</span>
             </li>
             @foreach ($items as $index => $item)
@@ -95,7 +96,7 @@
                     $children = $item[5] ?? null;
                     $text = __($label);
                 @endphp
-                <li @class(['menu-item', 'mt-1' => $index > 0, 'active' => $active]) x-show="matches(@js($headerText)) || matches(@js($text))"
+                <li @class(['menu-item', 'mt-1' => $index > 0, 'active' => $active]) x-show.important="heading(@js($headerText)) || {{ \Illuminate\Support\Js::from($words($item)) }}.some((text) => matches(text))"
                     @if ($children) x-data="{ open: null }" @endif>
                     @if ($children)
                         <button type="button" class="menu-link capel-submenu-toggle"
@@ -123,7 +124,7 @@
         @endforeach
 
         <li class="w-100 d-flex flex-column align-items-center justify-content-center text-center py-5 px-3"
-            x-show.important="{{ \Illuminate\Support\Js::from($sections->flatMap(fn ($section) => array_merge([__($section[0])], array_map(fn ($item) => __($item[0]), $section[1])))->values()) }}.every((text) => !matches(text))"
+            x-show.important="{{ \Illuminate\Support\Js::from($sections->map(fn ($section) => __($section[0]))->values()) }}.every((text) => !heading(text)) && {{ \Illuminate\Support\Js::from($sections->flatMap(fn ($section) => [...collect($section[1])->flatMap(fn ($item) => array_map(fn ($label) => __($label), [$item[0], ...array_column($item[5] ?? [], 0)]))])->values()) }}.every((text) => !matches(text))"
             x-cloak>
             <div class="d-flex align-items-center justify-content-center rounded-circle mb-3" style="width:44px;height:44px;background-color:#f8fafc;border:1px solid #e2e8f0;color:#94a3b8">
                 <x-icon name="Search" :size="18" :stroke-width="2.2" />

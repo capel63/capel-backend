@@ -54,7 +54,7 @@
                         </button>
                     </li>
                     <li>
-                        <form method="POST" action="/admin/logout" x-data="{ busy: false }" x-on:submit.prevent="busy = true; fetch($el.action, { method: 'POST', body: new FormData($el), headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then((response) => Livewire.navigate(new URL(response.url).pathname)).catch(() => $el.submit())">
+                        <form method="POST" action="/admin/logout" x-data="{ busy: false }" x-on:submit.prevent="busy = true; fetch($el.action, { method: 'POST', body: new FormData($el), headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then((response) => Livewire.navigate(response.ok ? new URL(response.url).pathname : '/admin/login')).catch(() => $el.submit())">
                             @csrf
                             <button type="submit" class="dropdown-item d-flex align-items-center text-danger py-2 px-3" style="cursor:pointer;transition:all 0.15s ease">
                                 <x-icon name="LogOut" :size="16" class="me-2" :stroke-width="2.2" />

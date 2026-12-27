@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\Admin\Campaigns;
-use Illuminate\Console\Command;
 
-class SendCampaigns extends Command
+class SendCampaigns extends SingleRunCommand
 {
     protected $signature = 'capel:send-campaigns';
 

@@ -2,11 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\GoogleDrive\TokenCipher;
-use Illuminate\Console\Command;
 use RuntimeException;
 
-class DecryptBackup extends Command
+class DecryptBackup extends SingleRunCommand
 {
     protected $signature = 'capel:decrypt-backup {file : The .sql.enc file downloaded from Google Drive}';
 

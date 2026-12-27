@@ -35,7 +35,7 @@
 @if ($missing)
     <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2">
         <span>{{ __('Product not found.') }}</span>
-        <a href="{{ request()->url() }}" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"><x-icon name="RotateCcw" :size="14" /> {{ __('Retry') }}</a>
+        <button type="button" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" x-on:click="window.location.reload()"><x-icon name="RotateCcw" :size="14" /> {{ __('Retry') }}</button>
     </div>
 @else
     <form id="productForm" wire:submit="save" novalidate>

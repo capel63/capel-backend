@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\Admin\Businesses;
-use Illuminate\Console\Command;
 
-class UnblockBusinesses extends Command
+class UnblockBusinesses extends SingleRunCommand
 {
     protected $signature = 'capel:unblock-businesses';
 

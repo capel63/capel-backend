@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Console\SingleRunCommand;
 use App\Services\Business\ProductImageSync;
-use Illuminate\Console\Command;
 
-class SyncProductImages extends Command
+class SyncProductImages extends SingleRunCommand
 {
     protected $signature = 'capel:sync-product-images {--max=100 : The most jobs to process in this run}';
 

@@ -65,7 +65,7 @@
     </ul>
 
     <div class="p-3 border-top mt-auto flex-shrink-0" style="border-color:#e7e7e8;background-color:#ffffff">
-        <form method="POST" action="{{ $logout }}" x-data="{ busy: false }" x-on:submit.prevent="busy = true; fetch($el.action, { method: 'POST', body: new FormData($el), headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then((response) => Livewire.navigate(new URL(response.url).pathname)).catch(() => $el.submit())">
+        <form method="POST" action="{{ $logout }}" x-data="{ busy: false }" x-on:submit.prevent="busy = true; fetch($el.action, { method: 'POST', body: new FormData($el), headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then((response) => Livewire.navigate(response.ok ? new URL(response.url).pathname : '{{ str_replace('logout', 'login', $logout) }}')).catch(() => $el.submit())">
             @csrf
             <button type="submit" x-bind:disabled="busy" class="business-sidebar-logout-btn btn w-100 d-flex align-items-center justify-content-center rounded-3 border-0"
                 style="height:42px;background-color:#f8fafc;border:1px solid #e2e8f0;transition:all 0.2s cubic-bezier(0.16, 1, 0.3, 1);box-shadow:0 1px 2px rgba(0, 0, 0, 0.03);gap:8px;padding:0 16px"

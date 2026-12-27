@@ -10,6 +10,7 @@ use App\Http\Middleware\RedirectSignedInAdmin;
 use App\Http\Middleware\RedirectSignedInBusinessUser;
 use App\Http\Middleware\SetLocale;
 use App\Support\ApiJson;
+use App\Support\WrongMethod;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -49,7 +50,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! $request->is('api', 'api/*') || $request->is('api/google-drive/callback')) {
-                return null;
+                return $e instanceof MethodNotAllowedHttpException ? WrongMethod::redirect($request) : null;
             }
             if ($e instanceof HttpResponseException) {
                 return $e->getResponse();
