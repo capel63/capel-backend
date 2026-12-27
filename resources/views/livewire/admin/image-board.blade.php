@@ -118,7 +118,7 @@
                                             <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" data-sidepan wire:click="edit({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Pencil" :size="14" class="me-2 text-primary" />{{ __('Edit') }}</button></li>
                                         @endif
                                         @if ($canDelete)
-                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2" />{{ __('Delete') }}</button></li>
+                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" data-confirm="askDelete" data-confirm-name="{{ $this->confirmName($item) }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2" />{{ __('Delete') }}</button></li>
                                         @endif
                                     </x-business.action-menu>
                                 </td>
@@ -219,14 +219,16 @@
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => []]) as $preview => $confirm)
     @if ($confirm)
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __($config['entity'])])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __($config['entity'])])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __(strtolower($config['entity'])) }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :label record.', ['label' => __(strtolower($config['entity']))]) }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 
     <livewire:admin.code-images />
 </div>

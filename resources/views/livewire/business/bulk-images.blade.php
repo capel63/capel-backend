@@ -150,7 +150,7 @@
                     </small>
                 </div>
             </div>
-            <button type="button" class="btn btn-sm btn-icon btn-text-secondary rounded-circle text-muted p-1" wire:click="closeReview" wire:loading.attr="disabled" wire:target="upload"
+            <button type="button" class="btn btn-sm btn-icon btn-text-secondary rounded-circle text-muted p-1" wire:click="closeReview" wire:loading.attr="disabled" wire:target="uploadImages"
                 aria-label="{{ __('Close') }}" style="border:none;background:transparent;cursor:pointer">
                 <x-icon name="X" :size="20" />
             </button>
@@ -260,10 +260,10 @@
                 <button type="button" class="btn btn-sidepan-cancel d-inline-flex align-items-center gap-1.5" wire:click="closeReview"><x-icon name="RotateCcw" :size="15" />{{ __('Close') }}</button>
                 <button type="button" class="btn btn-sidepan-save d-inline-flex align-items-center gap-1.5" wire:click="backToUpload"><x-icon name="Upload" :size="16" />{{ __('Upload Another ZIP') }}</button>
             @else
-                <button type="button" class="btn btn-sidepan-cancel d-inline-flex align-items-center gap-1.5" wire:click="backToUpload" wire:loading.attr="disabled" wire:target="upload"><x-icon name="RotateCcw" :size="15" />{{ __('Back to Upload') }}</button>
-                <button type="button" class="btn btn-sidepan-save d-inline-flex align-items-center gap-1.5" wire:click="upload" @disabled($ready === 0) wire:loading.attr="disabled" wire:target="upload">
-                    <span wire:loading.remove wire:target="upload"><span class="d-inline-flex align-items-center gap-1.5"><x-icon name="Save" :size="16" />{{ __('Upload :count Images', ['count' => $ready]) }}</span></span>
-                    <span wire:loading.flex wire:target="upload" class="align-items-center"><span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>{{ __('Uploading :count Images…', ['count' => $ready]) }}</span>
+                <button type="button" class="btn btn-sidepan-cancel d-inline-flex align-items-center gap-1.5" wire:click="backToUpload" wire:loading.attr="disabled" wire:target="uploadImages"><x-icon name="RotateCcw" :size="15" />{{ __('Back to Upload') }}</button>
+                <button type="button" class="btn btn-sidepan-save d-inline-flex align-items-center gap-1.5" wire:click="uploadImages" @disabled($ready === 0) wire:loading.attr="disabled" wire:target="uploadImages">
+                    <span wire:loading.remove wire:target="uploadImages"><span class="d-inline-flex align-items-center gap-1.5"><x-icon name="Save" :size="16" />{{ __('Upload :count Images', ['count' => $ready]) }}</span></span>
+                    <span wire:loading.flex wire:target="uploadImages" class="align-items-center"><span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>{{ __('Uploading :count Images…', ['count' => $ready]) }}</span>
                 </button>
             @endif
         </div>

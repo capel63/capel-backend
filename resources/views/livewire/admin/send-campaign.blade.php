@@ -78,8 +78,8 @@
                         </div>
                         <div class="d-flex flex-column gap-2">
                             <button type="submit" class="btn btn-primary d-inline-flex align-items-center justify-content-center py-2.5 shadow-sm" wire:loading.attr="disabled" wire:target="{{ $busy }}">
-                                <span wire:loading wire:target="send" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-                                <span wire:loading.remove wire:target="send"><x-icon name="Send" :size="16" class="me-2" aria-hidden="true" /></span>
+                                <span wire:loading wire:target="askSend,send" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                                <span wire:loading.remove wire:target="askSend,send"><x-icon name="Send" :size="16" class="me-2" aria-hidden="true" /></span>
                                 <span x-text="$wire.sendAt ? @js(__('Schedule Campaign')) : @js(__('Send Campaign'))">{{ $sendAt !== '' ? __('Schedule Campaign') : __('Send Campaign') }}</span>
                             </button>
                             <button type="button" class="btn btn-label-secondary d-inline-flex align-items-center justify-content-center py-2.5" wire:click="sendTest" wire:loading.attr="disabled" wire:target="{{ $busy }}">

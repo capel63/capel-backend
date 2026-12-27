@@ -98,7 +98,7 @@
                                             <li><a wire:navigate href="/admin/states/{{ $state->id }}/edit" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" style="font-size:13px;cursor:pointer"><x-icon name="Pencil" :size="14" class="me-2 text-primary" /><span>{{ __('Edit') }}</span></a></li>
                                         @endif
                                         @if ($canDelete)
-                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $state->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
+                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $state->id }})" data-confirm="{{ $cities ? '' : 'askDelete' }}" data-confirm-name="{{ $state->name }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
                                         @endif
                                     </x-business.action-menu>
                                 </td>
@@ -120,15 +120,16 @@
         <x-business.pagination :page="$page" :total-pages="$totalPages" :total="$total" :per-page="$perPage" :filtered="$searchText !== '' || $status !== 'all'" />
     </div>
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('State')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('State')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('state') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :label record.', ['label' => __('state')]) }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'cities')
-        <x-business.confirm :title="__('Cannot Delete State')" confirm="cancelConfirm" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
+        <x-business.confirm :preview="$preview" :title="__('Cannot Delete State')" confirm="cancelConfirm" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('State') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong> {{ __('cannot be deleted because it contains') }} <strong style="color:#2563eb">{{ $confirm['count'] }}</strong> {{ trans_choice('city|cities', $confirm['count']) }}.
                 <div style="background-color:#fffbeb;border:1px solid #fde68a;color:#b45309;padding:10px 14px;border-radius:8px;font-size:12.5px;margin-top:14px;text-align:left;font-weight:500">
@@ -137,6 +138,7 @@
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

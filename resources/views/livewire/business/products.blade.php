@@ -153,7 +153,7 @@
                                     @endif
                                     @if ($canDelete)
                                         <li>
-                                            <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $product->id }})" style="font-size:13px;cursor:pointer">
+                                            <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $product->id }})" data-confirm="askDelete" data-confirm-name="{{ $product->name }}" style="font-size:13px;cursor:pointer">
                                                 <x-icon name="Trash2" :size="14" class="me-2" /><span>{{ __('Delete') }}</span>
                                             </button>
                                         </li>
@@ -185,15 +185,16 @@
         <x-business.pagination :page="$page" :total-pages="$totalPages" :total="$total" :per-page="$perPage" :filtered="$searchText !== '' || $filter !== 'all'" />
     </div>
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Product')])" confirm="delete({{ $confirm['id'] }})" cancel="$set('confirm', null)">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Product')])" confirm="delete({{ $confirm['id'] }})" cancel="$set('confirm', null)">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('product') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :entity record.', ['entity' => __('product')]) }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'primary')
-        <x-business.confirm :title="__('Primary Image Required')" confirm="$set('confirm', null)" confirm-label="OK" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
+        <x-business.confirm :preview="$preview" :title="__('Primary Image Required')" confirm="$set('confirm', null)" confirm-label="OK" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 <strong>"{{ $confirm['name'] }}"</strong> {{ __('cannot be activated because it does not have a primary image.') }}
                 <br/><br/>
@@ -201,6 +202,7 @@
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-business.panel>
 </div>

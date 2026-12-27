@@ -151,12 +151,12 @@
                                                     <x-icon name="Key" :size="14" :class="'me-2 '.($user->twoFactorEnabled ? 'text-info' : 'text-muted')" /><span>{{ __('Recovery Codes') }}</span></button></li>
                                             @endif
                                             @if ($canReset)
-                                                <li><button type="button" @class(['dropdown-item d-flex align-items-center py-2 px-3', 'disabled text-muted' => ! $user->twoFactorEnabled, 'text-heading' => $user->twoFactorEnabled]) @disabled(! $user->twoFactorEnabled) wire:click="askReset({{ $user->id }})"
+                                                <li><button type="button" @class(['dropdown-item d-flex align-items-center py-2 px-3', 'disabled text-muted' => ! $user->twoFactorEnabled, 'text-heading' => $user->twoFactorEnabled]) @disabled(! $user->twoFactorEnabled) wire:click="askReset({{ $user->id }})" data-confirm="askReset" data-confirm-name="{{ $user->name }}"
                                                     style="font-size:13px;cursor:{{ $user->twoFactorEnabled ? 'pointer' : 'not-allowed' }};opacity:{{ $user->twoFactorEnabled ? 1 : 0.45 }}" @unless ($user->twoFactorEnabled) title="{{ __('2FA is not enabled for this user') }}" @endunless>
                                                     <x-icon name="RotateCcw" :size="14" :class="'me-2 '.($user->twoFactorEnabled ? 'text-warning' : 'text-muted')" /><span>{{ __('Reset 2FA') }}</span></button></li>
                                             @endif
                                             @if ($canDelete && ! $self)
-                                                <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $user->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
+                                                <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $user->id }})" data-confirm="askDelete" data-confirm-name="{{ $user->name }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
                                             @endif
                                         </x-business.action-menu>
                                     @else
@@ -195,15 +195,16 @@
         @include('livewire.admin.partials.user-recovery')
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => ['kind' => 'delete'], 'askReset' => ['kind' => 'reset']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('User')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('User')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('user') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :entity record.', ['entity' => __('user')]) }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'reset')
-        <x-business.confirm :title="__('Reset Two-Factor Authentication?')" confirm="resetTwoFactor" cancel="cancelConfirm" confirm-label="Yes, Reset 2FA" icon-color="#f59e0b" confirm-icon="refresh">
+        <x-business.confirm :preview="$preview" :title="__('Reset Two-Factor Authentication?')" confirm="resetTwoFactor" cancel="cancelConfirm" confirm-label="Yes, Reset 2FA" icon-color="#f59e0b" confirm-icon="refresh">
             <div style="font-size:13.5px;color:#475569;line-height:1.55;text-align:left;padding:4px 8px">
                 {{ __('Are you sure you want to reset Two-Factor Authentication for') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:12px;padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:12px;color:#92400e">
@@ -218,6 +219,7 @@
             @endif
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

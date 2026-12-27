@@ -20,7 +20,7 @@
         </div>
         <div class="header-actions-mobile-full flex-shrink-0">
             @if ($canCreate)
-                <button type="button" class="btn btn-primary d-inline-flex align-items-center fw-medium btn-mobile-full" wire:click="askBackup" wire:loading.attr="disabled" wire:target="backup" @disabled(! $driveConnected)
+                <button type="button" class="btn btn-primary d-inline-flex align-items-center fw-medium btn-mobile-full" wire:click="askBackup" data-confirm="askBackup" wire:loading.attr="disabled" wire:target="backup" @disabled(! $driveConnected)
                     style="background:linear-gradient(270deg, #2563EB 0%, #3B82F6 100%);border-color:#2563EB;border-radius:8px;padding:0.55rem 1.25rem;box-shadow:0 3px 8px 0 rgba(37, 99, 235, 0.35)">
                     <span wire:loading.flex wire:target="backup" class="align-items-center"><span class="spinner-border spinner-border-sm me-1.5" role="status" aria-hidden="true"></span>{{ __('Backing up…') }}</span>
                     <span wire:loading.remove wire:target="backup"><span class="d-inline-flex align-items-center"><x-icon name="CloudUpload" :size="18" class="me-1.5" />{{ __('Backup Database Now') }}</span></span>
@@ -122,14 +122,16 @@
         <x-business.pagination :page="$page" :total-pages="$totalPages" :total="$total" :per-page="$perPage" :filtered="$query !== '' || $status !== 'all'" />
     </div>
 
+    @foreach (\App\Support\ConfirmPreview::with($confirming, ['askBackup' => true]) as $preview => $confirming)
     @if ($confirming)
-        <x-business.confirm :title="__('Start Database Backup?')" confirm="backup" cancel="closeConfirm" confirm-label="Yes, Backup" confirm-class="swal2-custom-primary-btn" icon-color="#3b82f6" confirm-icon="download">
+        <x-business.confirm :preview="$preview" :title="__('Start Database Backup?')" confirm="backup" cancel="closeConfirm" confirm-label="Yes, Backup" confirm-class="swal2-custom-primary-btn" icon-color="#3b82f6" confirm-icon="download">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to create a full database backup?') }}
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('A complete SQL snapshot of the database will be created and stored in your connected Google Drive.') }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

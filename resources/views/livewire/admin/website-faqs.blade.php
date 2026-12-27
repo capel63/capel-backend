@@ -59,7 +59,7 @@
                             <td class="text-end pe-4">
                                 <x-business.action-menu>
                                     <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" data-sidepan wire:click="edit({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Pencil" :size="14" class="me-2 text-primary" /><span>{{ __('Edit') }}</span></button></li>
-                                    <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
+                                    <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" data-confirm="askDelete" data-confirm-name="{{ \Illuminate\Support\Str::limit($item->question, 80, '…') }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
                                 </x-business.action-menu>
                             </td>
                         </tr>
@@ -158,14 +158,16 @@
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => []]) as $preview => $confirm)
     @if ($confirm)
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('FAQ')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('FAQ')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('faq') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :label record.', ['label' => __('faq')]) }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

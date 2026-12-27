@@ -104,7 +104,7 @@ class SiteLogos extends Component
         $this->fill(['photo' => null, 'uploadError' => null]);
     }
 
-    public function upload(): void
+    public function uploadLogo(): void
     {
         if (! $this->photo instanceof TemporaryUploadedFile) {
             $this->uploadError = 'Please choose a logo image to upload.';

@@ -933,7 +933,7 @@ html:has(.custom-sidepan-backdrop.open:not(.capel-closing)) {
 /* The loader content only appears when the response is slow; fast opens never flash it. */
 .capel-ghost .custom-sidepan-header > *,
 .capel-ghost .custom-sidepan-body > *,
-.capel-ghost.swal2-container > .swal2-popup {
+.capel-ghost.swal2-container:not(.capel-confirm-preview) > .swal2-popup {
   animation: capelBackdropIn 0.2s ease 0.25s backwards !important;
 }
 

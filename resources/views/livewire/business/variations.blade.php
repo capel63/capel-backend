@@ -118,7 +118,7 @@
                                         @endif
                                         @if ($canDelete)
                                             <li>
-                                                <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $variation->id }})" style="font-size:13px;cursor:pointer">
+                                                <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $variation->id }})" data-confirm="askDelete" data-confirm-name="{{ $variation->name }}" style="font-size:13px;cursor:pointer">
                                                     <x-icon name="Trash2" :size="14" class="me-2" />{{ __('Delete') }}
                                                 </button>
                                             </li>
@@ -157,15 +157,16 @@
         @include('livewire.business.partials.variation-form')
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Variation')])" confirm="delete({{ $confirm['id'] }})" cancel="$set('confirm', null)">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Variation')])" confirm="delete({{ $confirm['id'] }})" cancel="$set('confirm', null)">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('variation') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :entity record.', ['entity' => __('variation')]) }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'blocked')
-        <x-business.confirm :title="__('Cannot Delete Variation')" confirm="$set('confirm', null)" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
+        <x-business.confirm :preview="$preview" :title="__('Cannot Delete Variation')" confirm="$set('confirm', null)" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 @if ($confirm['message'])
                     {{ __($confirm['message']) }}
@@ -178,6 +179,7 @@
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-business.panel>
 </div>

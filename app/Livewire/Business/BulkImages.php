@@ -129,7 +129,7 @@ class BulkImages extends Component
         $this->complete = false;
     }
 
-    public function upload(): void
+    public function uploadImages(): void
     {
         if (! $this->result || $this->result['ready'] === 0 || $this->complete) {
             return;

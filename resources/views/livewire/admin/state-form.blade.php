@@ -122,7 +122,7 @@
                                         <td class="text-end pe-4">
                                             <x-business.action-menu>
                                                 <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" style="font-size:13px;cursor:pointer" data-sidepan wire:click="editCity('{{ $city['key'] }}')"><x-icon name="Pencil" :size="14" class="me-2 text-primary" />{{ __('Edit') }}</button></li>
-                                                <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" style="font-size:13px;cursor:pointer" wire:click="askDeleteCity('{{ $city['key'] }}')"><x-icon name="Trash2" :size="14" class="me-2" />{{ __('Delete') }}</button></li>
+                                                <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" style="font-size:13px;cursor:pointer" wire:click="askDeleteCity('{{ $city['key'] }}')" data-confirm="askDeleteCity" data-confirm-name="{{ $city['name'] }}"><x-icon name="Trash2" :size="14" class="me-2" />{{ __('Delete') }}</button></li>
                                             </x-business.action-menu>
                                         </td>
                                     </tr>
@@ -195,20 +195,22 @@
                 </div>
                 <div class="custom-sidepan-footer">
                     <button type="button" class="btn btn-sidepan-cancel d-inline-flex align-items-center" wire:click="closeCity"><x-icon name="RotateCcw" :size="15" class="me-2" />{{ __('Cancel') }}</button>
-                    <button type="submit" class="btn btn-sidepan-save d-inline-flex align-items-center"><x-icon name="Save" :size="16" class="me-2" />{{ $cityKey ? __('Update City') : __('Save City') }}</button>
+                    <button type="submit" class="btn btn-sidepan-save d-inline-flex align-items-center" wire:loading.attr="disabled" wire:target="saveCity"><span wire:loading.flex wire:target="saveCity" class="align-items-center"><span class="spinner-border spinner-border-sm me-2"></span>{{ __('Saving...') }}</span><span wire:loading.remove wire:target="saveCity"><span class="d-inline-flex align-items-center"><x-icon name="Save" :size="16" class="me-2" />{{ $cityKey ? __('Update City') : __('Save City') }}</span></span></button>
                 </div>
             </form>
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDeleteCity' => []]) as $preview => $confirm)
     @if ($confirm)
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('City')])" confirm="deleteCity" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('City')])" confirm="deleteCity" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('city') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('The change will be applied when you save the state.') }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 @endif
 </x-admin.panel>

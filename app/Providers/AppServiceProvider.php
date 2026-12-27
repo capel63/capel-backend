@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsureAdminUser;
 use App\Http\Middleware\EnsureBusinessUser;
 use App\Models\SiteLogo;
 use App\Support\ApiJson;
+use App\Support\ViewFinder;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -17,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind('view.finder', fn ($app) => new ViewFinder($app['files'], $app['config']['view.paths']));
     }
 
     public function boot(): void

@@ -79,7 +79,7 @@
                                 <x-business.action-menu>
                                     <li><a wire:navigate href="/admin/campaigns/{{ $campaign->id }}" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" style="font-size:13px;cursor:pointer"><x-icon name="Eye" :size="14" class="me-2 text-info" /><span>{{ __('Details') }}</span></a></li>
                                     @if ($canSend && $campaign->status === 'scheduled')
-                                        <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askCancel({{ $campaign->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Ban" :size="14" class="me-2 text-danger" /><span>{{ __('Cancel Sending') }}</span></button></li>
+                                        <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askCancel({{ $campaign->id }})" data-confirm="askCancel" data-confirm-name="{{ $campaign->subject }}" style="font-size:13px;cursor:pointer"><x-icon name="Ban" :size="14" class="me-2 text-danger" /><span>{{ __('Cancel Sending') }}</span></button></li>
                                     @endif
                                 </x-business.action-menu>
                             </td>
@@ -103,11 +103,13 @@
         <div class="alert alert-danger mt-3 mb-0" role="alert">{{ __($notice) }}</div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askCancel' => ['subject' => ':name']]) as $preview => $confirm)
     @if ($confirm)
-        <x-business.confirm :title="__('Cancel Sending?')" confirm="cancelCampaign" cancel="closeConfirm" confirm-label="Cancel Sending" confirm-icon="ban">
+        <x-business.confirm :preview="$preview" :title="__('Cancel Sending?')" confirm="cancelCampaign" cancel="closeConfirm" confirm-label="Cancel Sending" confirm-icon="ban">
             <div style="font-size:14px;color:#64748b;line-height:1.55">{{ __('Cancel the scheduled campaign') }} <strong style="color:#0f172a">"{{ $confirm['subject'] }}"</strong>?</div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

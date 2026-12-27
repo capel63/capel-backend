@@ -39,7 +39,7 @@
                 </div>
                 <div class="d-flex flex-wrap gap-2">
                     @if ($canSend && $campaign->status === 'scheduled')
-                        <button type="button" class="btn btn-outline-danger d-inline-flex align-items-center gap-2" wire:click="askCancel" wire:loading.attr="disabled"><x-icon name="Ban" :size="16" aria-hidden="true" /> {{ __('Cancel Sending') }}</button>
+                        <button type="button" class="btn btn-outline-danger d-inline-flex align-items-center gap-2" wire:click="askCancel" data-confirm="askCancel" wire:loading.attr="disabled"><x-icon name="Ban" :size="16" aria-hidden="true" /> {{ __('Cancel Sending') }}</button>
                     @endif
                     <a wire:navigate href="/admin/campaigns" class="btn btn-label-secondary d-inline-flex align-items-center gap-2"><x-icon name="ArrowLeft" :size="16" aria-hidden="true" /> {{ __('Back') }}</a>
                 </div>
@@ -146,11 +146,13 @@
             </div>
         </div>
 
+        @foreach (\App\Support\ConfirmPreview::with($confirming, ['askCancel' => true]) as $preview => $confirming)
         @if ($confirming)
-            <x-business.confirm :title="__('Cancel Sending?')" confirm="cancelCampaign" cancel="closeConfirm" confirm-label="Cancel Sending" confirm-icon="ban">
+            <x-business.confirm :preview="$preview" :title="__('Cancel Sending?')" confirm="cancelCampaign" cancel="closeConfirm" confirm-label="Cancel Sending" confirm-icon="ban">
                 <div style="font-size:14px;color:#64748b;line-height:1.55">{{ __('Cancel the scheduled campaign') }} <strong style="color:#0f172a">"{{ $campaign->subject }}"</strong>?</div>
             </x-business.confirm>
         @endif
+        @endforeach
     @endif
 </x-admin.panel>
 </div>

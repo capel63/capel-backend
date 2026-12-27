@@ -101,7 +101,7 @@
                             <td>
                                 <div class="d-inline-flex align-items-center gap-2.5">
                                     <label class="custom-table-switch" title="{{ $canEdit ? __('Click to toggle status') : __('You do not have permission to change status') }}">
-                                        <input type="checkbox" @checked($category->status === 1) @disabled(! $canEdit) wire:click.prevent="askToggle({{ $category->id }})" />
+                                        <input type="checkbox" @checked($category->status === 1) @disabled(! $canEdit) wire:click.prevent="askToggle({{ $category->id }})" data-confirm="askToggle:{{ $category->status === 1 ? 0 : 1 }}" data-confirm-name="{{ $category->name }}" />
                                         <span class="slider"></span>
                                     </label>
                                     <span class="{{ $category->status === 1 ? 'badge-status-active' : 'badge-status-inactive' }}"><span class="status-dot {{ $category->status === 1 ? 'active' : 'inactive' }}"></span>{{ $category->status === 1 ? __('Active') : __('Inactive') }}</span>
@@ -115,7 +115,7 @@
                                             <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" data-sidepan wire:click="edit({{ $category->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Pencil" :size="14" class="me-2 text-primary" /><span>{{ __('Edit') }}</span></button></li>
                                         @endif
                                         @if ($canDelete)
-                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $category->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
+                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $category->id }})" data-confirm="{{ $subcategories ? '' : 'askDelete' }}" data-confirm-name="{{ $category->name }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
                                         @endif
                                     </x-business.action-menu>
                                 </td>
@@ -141,21 +141,22 @@
         @include('livewire.admin.partials.category-form')
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askToggle:0' => ['kind' => 'status', 'activate' => false], 'askToggle:1' => ['kind' => 'status', 'activate' => true], 'askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'status')
-        <x-business.confirm :title="__('Are you sure?')" confirm="toggle" cancel="cancelConfirm" :confirm-label="$confirm['activate'] ? 'Yes, activate!' : 'Yes, deactivate!'" :confirm-class="$confirm['activate'] ? 'swal2-custom-primary-btn' : 'swal2-custom-confirm-btn'" :icon-color="$confirm['activate'] ? '#22c55e' : '#f59e0b'" :confirm-icon="$confirm['activate'] ? 'check-circle' : 'ban'">
+        <x-business.confirm :preview="$preview" :title="__('Are you sure?')" confirm="toggle" cancel="cancelConfirm" :confirm-label="$confirm['activate'] ? 'Yes, activate!' : 'Yes, deactivate!'" :confirm-class="$confirm['activate'] ? 'swal2-custom-primary-btn' : 'swal2-custom-confirm-btn'" :icon-color="$confirm['activate'] ? '#22c55e' : '#f59e0b'" :confirm-icon="$confirm['activate'] ? 'check-circle' : 'ban'">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ $confirm['activate'] ? __('Do you want to activate category ":name"?', ['name' => $confirm['name']]) : __('Do you want to deactivate category ":name"?', ['name' => $confirm['name']]) }}
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Category')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Category')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('category') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :label record.', ['label' => __('category')]) }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && in_array($confirm['kind'], ['subcategories', 'products', 'failed'], true))
-        <x-business.confirm :title="__('Cannot Delete Category')" confirm="cancelConfirm" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
+        <x-business.confirm :preview="$preview" :title="__('Cannot Delete Category')" confirm="cancelConfirm" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 @if ($confirm['kind'] === 'failed')
                     {{ $confirm['message'] }}
@@ -174,6 +175,7 @@
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 
     <livewire:admin.code-images />
 </div>

@@ -2,7 +2,7 @@
     <button
         type="button"
         class="btn btn-sm d-inline-flex align-items-center gap-1.5 action-dropdown-trigger"
-        x-on:click="const box = $el.getBoundingClientRect(); top = box.bottom + 4; right = window.innerWidth - box.right; open = !open"
+        x-on:click="const box = $el.getBoundingClientRect(); top = box.bottom + 4; right = document.documentElement.clientWidth - box.right; open = !open"
         x-bind:aria-expanded="open ? 'true' : 'false'"
         title="{{ __('Actions') }}"
     >

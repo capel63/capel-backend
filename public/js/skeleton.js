@@ -1,5 +1,7 @@
 (() => {
   const DELAY = 120;
+  const PAGE_DELAY = 300;
+  const FADE = 180;
   const LIMIT = 60000;
   const IDLE_LIMIT = 3000;
   const LIST_ACTIONS = ['gotoPage', 'sortBy', 'setPerPage', 'setFilter', 'applyFilters', 'resetFilters'];
@@ -92,9 +94,23 @@
     const path = new URL(event.detail.url, location.href).pathname.replace(/(.)\/$/, '$1');
     page.timer = setTimeout(() => {
       if (! event.defaultPrevented) showPage(path);
-    }, DELAY);
+    }, PAGE_DELAY);
   });
-  document.addEventListener('livewire:navigating', hidePage);
+  const sidebarMenu = () => document.querySelector('.sidebar-menu-scroll');
+  const fadeIn = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelector('main, .capel-login-card')?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: 'ease-out' });
+  };
+
+  document.addEventListener('livewire:navigating', (event) => {
+    const scrollTop = sidebarMenu()?.scrollTop ?? 0;
+    hidePage();
+    event.detail.onSwap(() => {
+      const menu = sidebarMenu();
+      if (menu) menu.scrollTop = scrollTop;
+      fadeIn();
+    });
+  });
   window.addEventListener('pageshow', hidePage);
 
   const markImage = (img) => {
@@ -124,8 +140,13 @@
     return [];
   };
 
+  const syncSwitches = (root) => root.querySelectorAll('input[type="checkbox"]').forEach((el) => {
+    const bound = el.getAttributeNames().some((name) => name.startsWith('wire:model') || name.startsWith('x-model'));
+    if (! bound) el.checked = el.defaultChecked;
+  });
+
   document.addEventListener('livewire:init', () => {
-    Livewire.interceptMessage(({ message, onSend, onCancel, onFinish }) => {
+    Livewire.interceptMessage(({ message, onSend, onCancel, onSuccess, onFinish }) => {
       let marked = [];
       let timer;
       const clear = () => {
@@ -140,6 +161,7 @@
           marked.forEach(([el, name]) => el.classList.add(name));
         }, DELAY);
       });
+      onSuccess(({ onMorphed }) => onMorphed(() => syncSwitches(message.component.el)));
       onCancel(clear);
       onFinish(clear);
     });

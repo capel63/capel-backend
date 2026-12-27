@@ -35,6 +35,7 @@
     <link rel="shortcut icon" href="/assets/img/favicon/favicon.ico" />
 
     <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/fonts/fonts.css') }}" />
+    <script>['400 1em Inter', ...[400, 500, 600, 700, 800].map((weight) => `${weight} 1em Poppins`)].forEach((font) => document.fonts.load(font));</script>
 
     <link rel="stylesheet" href="{{ \App\Support\AssetUrl::versioned('/assets/vendor/fonts/iconify-icons.css') }}" />
 
@@ -71,7 +72,7 @@
       document.addEventListener('livewire:navigated', () => { if (document.body.dataset.lang) document.documentElement.lang = document.body.dataset.lang; });
       (() => {
         const loading = @js(__('Loading...'));
-        const ghost = { kind: null, selector: null, els: [], timer: null, observer: null, shownAt: 0 };
+        const ghost = { kind: null, selector: null, els: [], timer: null, observer: null, shownAt: 0, dismiss: null, queued: null };
         const pending = new Set();
         const overlays = '.product-lightbox-backdrop, .product-video-lightbox-backdrop, .cp-lightbox';
         const selectors = { dialog: '.swal2-container', sidepan: '.custom-sidepan.open' };
@@ -93,15 +94,56 @@
           const els = ghost.els;
           clearTimeout(ghost.timer);
           ghost.observer.disconnect();
-          ghost.kind = ghost.selector = null;
+          ghost.kind = ghost.selector = ghost.dismiss = ghost.queued = null;
           ghost.els = [];
           if (instant) return els.forEach((el) => el.remove());
           els.forEach((el) => el.classList.add('capel-closing'));
           setTimeout(() => els.forEach((el) => el.remove()), 260);
         };
+        const preview = (trigger) => {
+          const key = trigger && trigger.dataset.confirm;
+          const template = key && [...document.querySelectorAll('template[data-confirm-preview]')].find((el) => el.dataset.confirmPreview === key);
+          if (! template) return null;
+          const box = template.content.firstElementChild.cloneNode(true);
+          const confirm = box.querySelector('.swal2-confirm');
+          const cancel = box.querySelector('.swal2-cancel');
+          const icon = confirm.querySelector('[wire\\:loading\\.remove]');
+          const busy = confirm.querySelector('[wire\\:loading]');
+          const action = confirm.getAttribute('wire:click').split('(')[0];
+          busy.style.display = 'none';
+          [box, ...box.querySelectorAll('*')].forEach((el) => el.getAttributeNames().filter((name) => /^(wire:|x-)/.test(name)).forEach((name) => el.removeAttribute(name)));
+          const texts = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+          while (texts.nextNode()) texts.currentNode.data = texts.currentNode.data.replace(':name', () => trigger.dataset.confirmName || '');
+          box.classList.add('capel-ghost', 'capel-confirm-preview');
+          const dismiss = () => {
+            ghost.queued = 'cancel';
+            box.classList.add('capel-closing');
+          };
+          confirm.addEventListener('click', () => {
+            ghost.queued = action;
+            confirm.disabled = true;
+            icon.style.display = 'none';
+            busy.style.display = '';
+          });
+          cancel?.addEventListener('click', dismiss);
+          box.addEventListener('click', (event) => event.target === box && dismiss());
+          ghost.dismiss = dismiss;
+          return box;
+        };
+        const answer = (el, queued) => {
+          const confirm = el.querySelector('.swal2-confirm');
+          const button = queued === 'cancel' ? el.querySelector('.swal2-cancel') || confirm : confirm;
+          if (queued === 'cancel') el.style.display = 'none';
+          else if ((confirm.getAttribute('wire:click') || '').split('(')[0] !== queued) return;
+          setTimeout(() => button.click());
+        };
         const show = (kind, value) => {
           if (ghost.kind || real('sidepan') || real('dialog')) return;
-          if (kind === 'overlay') {
+          const instant = kind === 'dialog' ? preview(value) : null;
+          ghost.queued = null;
+          if (instant) {
+            ghost.els = [instant];
+          } else if (kind === 'overlay') {
             if (document.querySelector(value)) return;
             ghost.selector = value;
             ghost.els = [make('capel-overlay-ghost capel-ghost', '<span class="capel-spinner"></span>')];
@@ -116,16 +158,21 @@
           ghost.kind = kind;
           ghost.shownAt = performance.now();
           document.body.append(...ghost.els);
+          if (instant) (instant.querySelector('.swal2-cancel') || instant.querySelector('.swal2-confirm')).focus();
           ghost.observer = new MutationObserver(() => {
             const el = real(kind);
             if (! el) return;
-            if (kind === 'sidepan') {
+            const queued = ghost.queued;
+            if (instant) {
+              el.getAnimations({ subtree: true }).forEach((animation) => { if (animation.effect.getComputedTiming().endTime !== Infinity) animation.currentTime = performance.now() - ghost.shownAt; });
+            } else if (kind === 'sidepan') {
               follow(el, ghost.els[1]);
               follow(el.previousElementSibling, ghost.els[0]);
             } else if (kind !== 'dialog' || performance.now() - ghost.shownAt > 250) {
               settle(el);
             }
             hide(true);
+            if (queued) answer(el, queued);
           });
           ghost.observer.observe(document.body, { childList: true, subtree: true });
           ghost.timer = setTimeout(() => hide(false), 10000);
@@ -150,7 +197,7 @@
           if (opener) return usable(opener) && (opener.hasAttribute('data-overlay') ? show('overlay', opener.dataset.overlay) : show('sidepan', opener.dataset.sidepan));
           const [trigger, action] = directive(event, 'wire:click');
           if (! trigger) return;
-          if (/^ask[A-Z]/.test(action)) return usable(trigger) && show('dialog');
+          if (/^ask[A-Z]/.test(action)) return usable(trigger) && show('dialog', trigger);
           if (! /^(close|cancel)|^\$set\('\w+', (null|false)\)$/i.test(action)) return;
           const overlay = trigger.closest(overlays);
           if (overlay) return overlay.classList.add('capel-closing');
@@ -164,6 +211,7 @@
         }, true);
         document.addEventListener('keydown', (event) => {
           if (event.key !== 'Escape') return;
+          if (ghost.dismiss) return ghost.dismiss();
           const panel = [...document.querySelectorAll('.custom-sidepan.open:not(.capel-closing), .swal2-container:not(.capel-closing)')].reverse()
             .find((el) => /\$wire\.(close|cancel)|\$wire\.\$?set\('\w+', (null|false)\)/i.test(el.getAttribute('x-on:keydown.escape.window') || ''));
           if (panel) close(panel);

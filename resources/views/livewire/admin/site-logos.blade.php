@@ -34,7 +34,7 @@
             </div>
             @if ($activeLogo)
                 <div class="header-actions-mobile-full flex-shrink-0">
-                    <button type="button" class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-2 px-3 fw-medium btn-mobile-full" style="height:38px;border-radius:8px;background-color:#eff6ff;border-color:#bfdbfe;color:#2563EB" wire:click="askReset({{ $activeLogo->id }})">
+                    <button type="button" class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-2 px-3 fw-medium btn-mobile-full" style="height:38px;border-radius:8px;background-color:#eff6ff;border-color:#bfdbfe;color:#2563EB" wire:click="askReset({{ $activeLogo->id }})" data-confirm="askReset" data-confirm-name="{{ $activeLogo->name }}">
                         <x-icon name="RotateCcw" :size="15" /><span>{{ __('Reset to Default Logo') }}</span>
                     </button>
                 </div>
@@ -105,7 +105,7 @@
                             <td class="text-end pe-4">
                                 <x-business.action-menu>
                                     <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 py-2 px-3 text-heading" wire:click="setStatus({{ $item->id }}, {{ $isActive ? 0 : 1 }})" style="font-size:13px;cursor:pointer"><x-icon name="CheckCircle2" :size="14" :class="$isActive ? 'text-warning' : 'text-success'" /><span>{{ $isActive ? __('Deactivate') : __('Set Active') }}</span></button></li>
-                                    <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" /><span>{{ __('Delete') }}</span></button></li>
+                                    <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" data-confirm="askDelete:{{ $isActive ? 1 : 0 }}" data-confirm-name="{{ $item->name }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" /><span>{{ __('Delete') }}</span></button></li>
                                 </x-business.action-menu>
                             </td>
                         </tr>
@@ -136,9 +136,9 @@
                         <small class="text-muted" style="font-size:12px">{{ __('Upload PNG, JPEG or WebP (max 4 MB)') }}</small>
                     </div>
                 </div>
-                <button type="button" class="btn btn-sm btn-icon btn-text-secondary rounded-circle text-muted p-1" wire:click="closeDrawer" wire:loading.attr="disabled" wire:target="upload" aria-label="{{ __('Close') }}" style="border:none;background:transparent;cursor:pointer"><x-icon name="X" :size="20" /></button>
+                <button type="button" class="btn btn-sm btn-icon btn-text-secondary rounded-circle text-muted p-1" wire:click="closeDrawer" wire:loading.attr="disabled" wire:target="uploadLogo" aria-label="{{ __('Close') }}" style="border:none;background:transparent;cursor:pointer"><x-icon name="X" :size="20" /></button>
             </div>
-            <form wire:submit="upload" class="d-flex flex-column flex-grow-1 overflow-hidden m-0" novalidate>
+            <form wire:submit="uploadLogo" class="d-flex flex-column flex-grow-1 overflow-hidden m-0" novalidate>
                 <div class="custom-sidepan-body">
                     <input type="file" x-ref="logo" accept="image/png,image/jpeg,image/webp" class="d-none" wire:model="photo" />
                     <div class="rounded-4 border text-center p-4 mb-3 position-relative" x-bind:class="drag ? 'border-primary bg-primary-subtle' : 'bg-light-subtle'"
@@ -180,31 +180,33 @@
                     </label>
                 </div>
                 <div class="custom-sidepan-footer">
-                    <button type="button" class="btn btn-sidepan-cancel d-inline-flex align-items-center" wire:click="closeDrawer" wire:loading.attr="disabled" wire:target="upload"><x-icon name="RotateCcw" :size="15" class="me-2" /><span>{{ __('Cancel') }}</span></button>
-                    <button type="submit" class="btn btn-sidepan-save d-inline-flex align-items-center" wire:loading.attr="disabled" wire:target="upload,photo">
-                        <span wire:loading.flex wire:target="upload" class="align-items-center"><span class="spinner-border spinner-border-sm me-2"></span><span>{{ __('Uploading...') }}</span></span>
-                        <span wire:loading.remove wire:target="upload"><span class="d-inline-flex align-items-center"><x-icon name="Upload" :size="16" class="me-2" /><span>{{ __('Upload Logo') }}</span></span></span>
+                    <button type="button" class="btn btn-sidepan-cancel d-inline-flex align-items-center" wire:click="closeDrawer" wire:loading.attr="disabled" wire:target="uploadLogo"><x-icon name="RotateCcw" :size="15" class="me-2" /><span>{{ __('Cancel') }}</span></button>
+                    <button type="submit" class="btn btn-sidepan-save d-inline-flex align-items-center" wire:loading.attr="disabled" wire:target="uploadLogo,photo">
+                        <span wire:loading.flex wire:target="uploadLogo" class="align-items-center"><span class="spinner-border spinner-border-sm me-2"></span><span>{{ __('Uploading...') }}</span></span>
+                        <span wire:loading.remove wire:target="uploadLogo"><span class="d-inline-flex align-items-center"><x-icon name="Upload" :size="16" class="me-2" /><span>{{ __('Upload Logo') }}</span></span></span>
                     </button>
                 </div>
             </form>
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askReset' => ['kind' => 'reset'], 'askDelete:0' => ['kind' => 'delete', 'active' => false], 'askDelete:1' => ['kind' => 'delete', 'active' => true]]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'reset')
-        <x-business.confirm :title="__('Reset to Default Logo?')" confirm="resetLogo" cancel="cancelConfirm" confirm-label="Yes, Reset Logo" confirm-class="swal2-custom-primary-btn" icon-color="#3b82f6" confirm-icon="refresh">
+        <x-business.confirm :preview="$preview" :title="__('Reset to Default Logo?')" confirm="resetLogo" cancel="cancelConfirm" confirm-label="Yes, Reset Logo" confirm-class="swal2-custom-primary-btn" icon-color="#3b82f6" confirm-icon="refresh">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to deactivate') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong> {{ __('and switch back to the default Capel logo?') }}
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('The uploaded logo will remain saved in your library and can be activated again anytime.') }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Logo')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Logo')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('logo') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ $confirm['active'] ? __('The site will automatically revert to the default Capel logo.') : __('This uploaded logo will be permanently removed.') }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

@@ -1,3 +1,16 @@
+html #nprogress,
+html #nprogress .bar {
+  z-index: 300000;
+}
+
+html #nprogress {
+  --livewire-progress-bar-color: #2563eb;
+}
+
+html #nprogress .bar {
+  height: 3px;
+}
+
 .capel-page-skel {
   position: fixed;
   right: 0;

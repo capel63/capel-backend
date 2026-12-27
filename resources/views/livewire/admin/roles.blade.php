@@ -120,7 +120,7 @@
                                         @endif
                                         @if (! $super && $role->name !== 'Business' && $canDelete)
                                             <li>
-                                                <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $role->id }})" style="font-size:13px;cursor:pointer">
+                                                <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $role->id }})" data-confirm="{{ $role->users_count ? '' : 'askDelete' }}" data-confirm-name="{{ $role->name }}" style="font-size:13px;cursor:pointer">
                                                     <x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span>
                                                 </button>
                                             </li>
@@ -151,15 +151,16 @@
         @include('livewire.admin.partials.role-form')
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Role')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Role')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('role') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action cannot be undone.') }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'blocked')
-        <x-business.confirm :title="__('Cannot Delete Role')" confirm="cancelConfirm" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
+        <x-business.confirm :preview="$preview" :title="__('Cannot Delete Role')" confirm="cancelConfirm" confirm-label="Understood" confirm-class="swal2-custom-primary-btn" icon-color="#f59e0b" confirm-icon="check">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Role') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong> {{ __('cannot be deleted because it is assigned to') }} <strong style="color:#2563eb">{{ $confirm['users'] }}</strong> {{ $confirm['users'] === 1 ? __('user') : __('users') }}.
                 <div style="background-color:#fffbeb;border:1px solid #fde68a;color:#b45309;padding:10px 14px;border-radius:8px;font-size:12.5px;margin-top:14px;text-align:left;font-weight:500">
@@ -168,6 +169,7 @@
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

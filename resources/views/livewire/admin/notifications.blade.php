@@ -125,10 +125,10 @@
                                                 <x-icon :name="$editable && $actor->can('notifications.update') ? 'Pencil' : 'Send'" :size="14" class="me-2 text-primary" />{{ __('Manage Notification') }}</a></li>
                                         @endif
                                         @if ($editable && in_array($item->status, ['SCHEDULED', 'QUEUED'], true) && $actor->can('notifications.schedule'))
-                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-warning" wire:click="askCancel({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Calendar" :size="14" class="me-2" />{{ __('Cancel Sending') }}</button></li>
+                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-warning" wire:click="askCancel({{ $item->id }})" data-confirm="askCancel" data-confirm-name="{{ $item->title }}" style="font-size:13px;cursor:pointer"><x-icon name="Calendar" :size="14" class="me-2" />{{ __('Cancel Sending') }}</button></li>
                                         @endif
                                         @if (! in_array($item->status, ['PROCESSING', 'QUEUED', 'SCHEDULED'], true) && $actor->can('notifications.delete'))
-                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
+                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $item->id }})" data-confirm="askDelete" data-confirm-name="{{ $item->title }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
                                         @endif
                                     </x-business.action-menu>
                                 </td>
@@ -176,21 +176,23 @@
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askDelete' => ['kind' => 'delete', 'title' => ':name'], 'askCancel' => ['kind' => 'cancel', 'title' => ':name']]) as $preview => $confirm)
     @if ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Notification')])" confirm="confirmAction" cancel="closeConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Notification')])" confirm="confirmAction" cancel="closeConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('notification') }} <strong style="color:#0f172a">"{{ $confirm['title'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the notification record. Previously sent push notifications cannot be recalled.') }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm)
-        <x-business.confirm :title="__('Cancel Sending?')" confirm="confirmAction" cancel="closeConfirm" confirm-label="Yes, Cancel" confirm-icon="x-circle" icon-color="#f59e0b" cancel-label="Keep Scheduled">
+        <x-business.confirm :preview="$preview" :title="__('Cancel Sending?')" confirm="confirmAction" cancel="closeConfirm" confirm-label="Yes, Cancel" confirm-icon="x-circle" icon-color="#f59e0b" cancel-label="Keep Scheduled">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to cancel scheduled notification') }} <strong style="color:#0f172a">"{{ $confirm['title'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This notification will not be sent. You can edit and schedule it again later.') }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

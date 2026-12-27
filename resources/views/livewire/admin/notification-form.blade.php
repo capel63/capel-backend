@@ -231,13 +231,13 @@
                             <div class="d-flex flex-column gap-2 pt-2">
                                 @if ($canDispatch && $actor->can($mode === 'NOW' ? 'notifications.send' : 'notifications.schedule'))
                                     <button type="button" class="btn btn-primary d-inline-flex align-items-center justify-content-center py-2.5 shadow-sm" wire:click="save('{{ $mode === 'NOW' ? 'send' : 'schedule' }}')" wire:loading.attr="disabled" wire:target="save,photo" @disabled(! $firebaseReady)>
-                                        <span wire:loading.flex wire:target="save" class="align-items-center"><span class="spinner-border spinner-border-sm me-2"></span>{{ __('Processing...') }}</span>
-                                        <span wire:loading.remove wire:target="save"><span class="d-inline-flex align-items-center"><x-icon :name="$mode === 'NOW' ? 'Send' : 'Calendar'" :size="16" class="me-2" />{{ __($mode === 'NOW' ? 'Send Now' : 'Schedule Notification') }}</span></span>
+                                        <span wire:loading.flex wire:target="save('{{ $mode === 'NOW' ? 'send' : 'schedule' }}')" class="align-items-center"><span class="spinner-border spinner-border-sm me-2"></span>{{ __('Processing...') }}</span>
+                                        <span wire:loading.remove wire:target="save('{{ $mode === 'NOW' ? 'send' : 'schedule' }}')"><span class="d-inline-flex align-items-center"><x-icon :name="$mode === 'NOW' ? 'Send' : 'Calendar'" :size="16" class="me-2" />{{ __($mode === 'NOW' ? 'Send Now' : 'Schedule Notification') }}</span></span>
                                     </button>
                                 @endif
                                 @if ($canEdit)
                                     <button type="button" class="btn btn-label-secondary d-inline-flex align-items-center justify-content-center py-2.5" wire:click="save('draft')" wire:loading.attr="disabled" wire:target="save,photo" @disabled(! $firebaseReady)>
-                                        <x-icon name="Save" :size="16" class="me-2" /><span>{{ __('Save Draft') }}</span>
+                                        <span wire:loading wire:target="save('draft')" class="spinner-border spinner-border-sm me-2"></span><x-icon name="Save" :size="16" class="me-2" wire:loading.remove wire:target="save('draft')" /><span>{{ __('Save Draft') }}</span>
                                     </button>
                                 @endif
                                 <a wire:navigate href="/admin/notifications" class="btn btn-sidepan-cancel d-inline-flex align-items-center justify-content-center py-2.5"><x-icon name="RotateCcw" :size="15" class="me-2" /><span>{{ __('Cancel') }}</span></a>

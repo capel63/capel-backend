@@ -91,7 +91,7 @@
                             <td x-on:dblclick.stop>
                                 <div class="d-inline-flex align-items-center gap-2.5">
                                     <label class="custom-table-switch m-0" title="{{ $canEdit ? __('Click to toggle status') : __('No permission') }}">
-                                        <input type="checkbox" @checked($business->status === 1) @disabled(! $canEdit) wire:click.prevent="askToggle({{ $business->id }})" />
+                                        <input type="checkbox" @checked($business->status === 1) @disabled(! $canEdit) wire:click.prevent="askToggle({{ $business->id }})" data-confirm="askToggle:{{ $business->status === 1 ? 0 : 1 }}" data-confirm-name="{{ $business->name }}" />
                                         <span class="slider"></span>
                                     </label>
                                     <span class="{{ $business->status === 1 ? 'badge-status-active' : 'badge-status-inactive' }}"><span class="status-dot {{ $business->status === 1 ? 'active' : 'inactive' }}"></span>{{ $business->status === 1 ? __('Active') : __('Inactive') }}</span>
@@ -107,14 +107,14 @@
                                             <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-heading" data-sidepan wire:click="edit({{ $business->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Pencil" :size="14" class="me-2 text-primary" /><span>{{ __('Edit') }}</span></button></li>
                                             <li>
                                                 @if ($business->status === 1)
-                                                    <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askToggle({{ $business->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Ban" :size="14" class="me-2 text-danger" /><span>{{ __('Block Business') }}</span></button>
+                                                    <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askToggle({{ $business->id }})" data-confirm="askToggle:{{ $business->status === 1 ? 0 : 1 }}" data-confirm-name="{{ $business->name }}" style="font-size:13px;cursor:pointer"><x-icon name="Ban" :size="14" class="me-2 text-danger" /><span>{{ __('Block Business') }}</span></button>
                                                 @else
-                                                    <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-success" wire:click="askToggle({{ $business->id }})" style="font-size:13px;cursor:pointer"><x-icon name="CheckCircle" :size="14" class="me-2 text-success" /><span>{{ __('Unblock Business') }}</span></button>
+                                                    <button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-success" wire:click="askToggle({{ $business->id }})" data-confirm="askToggle:{{ $business->status === 1 ? 0 : 1 }}" data-confirm-name="{{ $business->name }}" style="font-size:13px;cursor:pointer"><x-icon name="CheckCircle" :size="14" class="me-2 text-success" /><span>{{ __('Unblock Business') }}</span></button>
                                                 @endif
                                             </li>
                                         @endif
                                         @if ($canDelete)
-                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $business->id }})" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
+                                            <li><button type="button" class="dropdown-item d-flex align-items-center py-2 px-3 text-danger" wire:click="askDelete({{ $business->id }})" data-confirm="askDelete" data-confirm-name="{{ $business->name }}" style="font-size:13px;cursor:pointer"><x-icon name="Trash2" :size="14" class="me-2 text-danger" /><span>{{ __('Delete') }}</span></button></li>
                                         @endif
                                     </x-business.action-menu>
                                 </td>
@@ -189,24 +189,26 @@
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirm, ['askToggle:0' => ['kind' => 'block'], 'askToggle:1' => ['kind' => 'unblock'], 'askDelete' => ['kind' => 'delete']]) as $preview => $confirm)
     @if ($confirm && in_array($confirm['kind'], ['block', 'unblock'], true))
         @php
             $blocking = $confirm['kind'] === 'block';
         @endphp
-        <x-business.confirm :title="$blocking ? __('Block Business?') : __('Unblock Business?')" confirm="toggle" cancel="cancelConfirm" :confirm-label="$blocking ? 'Yes, Block' : 'Yes, Unblock'" :icon-color="$blocking ? '#f59e0b' : '#22c55e'" :confirm-icon="$blocking ? 'ban' : 'check-circle'">
+        <x-business.confirm :preview="$preview" :title="$blocking ? __('Block Business?') : __('Unblock Business?')" confirm="toggle" cancel="cancelConfirm" :confirm-label="$blocking ? 'Yes, Block' : 'Yes, Unblock'" :icon-color="$blocking ? '#f59e0b' : '#22c55e'" :confirm-icon="$blocking ? 'ban' : 'check-circle'">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ $blocking ? __('Are you sure you want to block business') : __('Are you sure you want to unblock business') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ $blocking ? __('Its products, variations and users will become inactive too.') : __('Its products, variations and users will become active again.') }}</div>
             </div>
         </x-business.confirm>
     @elseif ($confirm && $confirm['kind'] === 'delete')
-        <x-business.confirm :title="__('Delete :entity?', ['entity' => __('Business')])" confirm="delete" cancel="cancelConfirm">
+        <x-business.confirm :preview="$preview" :title="__('Delete :entity?', ['entity' => __('Business')])" confirm="delete" cancel="cancelConfirm">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to delete') }} {{ __('business') }} <strong style="color:#0f172a">"{{ $confirm['name'] }}"</strong>?
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __('This action will soft-delete the :label record.', ['label' => __('business')]) }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>

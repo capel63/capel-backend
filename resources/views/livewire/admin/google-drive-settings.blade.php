@@ -20,7 +20,7 @@
                 <button type="button" class="btn btn-primary d-inline-flex align-items-center" data-sidepan wire:click="openDrawer"><x-icon name="Settings" :size="18" class="me-1" />{{ __('Configure') }}</button>
             @endif
             @if ($canConnect && ! $connected && $configured)
-                <button type="button" class="btn btn-primary d-inline-flex align-items-center" wire:click="connect" wire:loading.attr="disabled" wire:target="connect"><x-icon name="Link2" :size="18" class="me-1" />{{ __('Connect Google Drive') }}</button>
+                <button type="button" class="btn btn-primary d-inline-flex align-items-center" wire:click="connect" wire:loading.attr="disabled" wire:target="connect"><span wire:loading wire:target="connect" class="spinner-border spinner-border-sm me-2"></span><x-icon name="Link2" :size="18" class="me-1" wire:loading.remove wire:target="connect" />{{ __('Connect Google Drive') }}</button>
             @endif
         </div>
     </div>
@@ -63,7 +63,7 @@
                     @if ($actor->can('google_drive.disconnect'))
                         <div class="google-drive-disconnect-footer">
                             <div class="small text-muted">{{ __("Disconnecting will revoke this application's access to this Google Drive account.") }}</div>
-                            <button type="button" class="google-drive-disconnect-button" wire:click="askDisconnect" wire:loading.attr="disabled" wire:target="disconnect">
+                            <button type="button" class="google-drive-disconnect-button" wire:click="askDisconnect" data-confirm="askDisconnect" wire:loading.attr="disabled" wire:target="disconnect">
                                 <span class="google-drive-disconnect-icon"><x-icon name="Unlink" :size="16" /></span>
                                 <span wire:loading.remove wire:target="disconnect">{{ __('Disconnect Google Drive') }}</span><span wire:loading wire:target="disconnect">{{ __('Disconnecting…') }}</span>
                             </button>
@@ -87,7 +87,7 @@
                     <h5>{{ __('No Google Drive account connected') }}</h5>
                     <p class="text-muted mb-3">{{ __('Banner image upload remains unchanged. Drive storage will be used only when enabled later.') }}</p>
                     @if ($canConnect)
-                        <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" wire:click="connect" wire:loading.attr="disabled" wire:target="connect"><x-icon name="ExternalLink" :size="17" />{{ __('Connect Google Drive') }}</button>
+                        <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" wire:click="connect" wire:loading.attr="disabled" wire:target="connect"><span wire:loading wire:target="connect" class="spinner-border spinner-border-sm "></span><x-icon name="ExternalLink" :size="17" wire:loading.remove wire:target="connect" />{{ __('Connect Google Drive') }}</button>
                     @endif
                 </div>
             @endif
@@ -148,14 +148,16 @@
         </div>
     @endif
 
+    @foreach (\App\Support\ConfirmPreview::with($confirming, ['askDisconnect' => true]) as $preview => $confirming)
     @if ($confirming)
-        <x-business.confirm :title="__('Disconnect Google Drive?')" confirm="disconnect" cancel="closeConfirm" confirm-label="Yes, Disconnect">
+        <x-business.confirm :preview="$preview" :title="__('Disconnect Google Drive?')" confirm="disconnect" cancel="closeConfirm" confirm-label="Yes, Disconnect">
             <div style="font-size:14px;color:#64748b;line-height:1.55">
                 {{ __('Are you sure you want to disconnect the linked Google Drive account?') }}
                 <div style="margin-top:10px;font-size:13px;color:#94a3b8">{{ __("This will revoke this application's access until a Google Drive account is connected again.") }}</div>
             </div>
         </x-business.confirm>
     @endif
+    @endforeach
 </div>
 </x-admin.panel>
 </div>
